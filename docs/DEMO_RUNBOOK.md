@@ -7,8 +7,8 @@ Before the demo, reset state and confirm the environment:
 
 ```bash
 python synthetic_data/generate_data.py      # deterministic; same data every time
-python scripts/verify_data.py               # 24 checks pass
-python -m pytest -q tests/                  # 31 tests pass
+python scripts/verify_data.py               # 26 checks pass
+python -m pytest -q tests/                  # 58 tests pass
 cat state/active_version.json               # expect v4
 ```
 
@@ -24,8 +24,8 @@ cat state/active_version.json               # expect v4
 | 11:00 to 14:00 | Fallbacks, live failures | see "Fallback" below | Model down, device down, merchant timeout, retriever down, step limit |
 | 14:00 to 15:30 | Model router | see "Router" below | Routing decisions, failover to the other model |
 | 15:30 to 16:30 | Loops | `python scripts/learn_loop.py` | Review, repair and learning loops. The learning loop reports `no_action_insufficient_reviews` or counts only human reviews (`state/reviews.jsonl` holds simulated ones, so it does not re-tune). `--allow-simulated` shows the mechanism only |
-| 16:30 to 17:00 | Red team | `python scripts/redteam.py` | Six attacks, PASS per case; the cross-customer model input |
-| 17:00 to 18:00 | Evidence and questions | `reports/evaluation.json`, `reports/multi_seed.json`, `reports/redteam_log.md` | Be upfront: v4 misses about 27% of test fraud (38% at v2) and makes 11% false alarms; the multi-seed range is shown |
+| 16:30 to 17:00 | Red team | `python scripts/redteam.py` | Seven attacks, PASS per case; the merchant name stays out of the trusted block; the cross-customer model input |
+| 17:00 to 18:00 | Evidence and questions | `reports/evaluation.json`, `reports/multi_seed.json`, `reports/redteam_log.md` | Be upfront: v4 misses about 22% of test fraud (38% at v2) and makes 5% false alarms on seed 42 (11% across ten seeds); the multi-seed range is shown |
 
 ## Rollback
 

@@ -16,75 +16,75 @@
   "summary": {
     "active_v4_test": {
       "fn_rate": {
-        "mean": 0.2345,
-        "sd": 0.0343
+        "mean": 0.2299,
+        "sd": 0.0324
       },
       "fp_rate": {
-        "mean": 0.1128,
-        "sd": 0.0164
+        "mean": 0.1071,
+        "sd": 0.0248
       },
       "weighted_cost": {
-        "mean": 158.8,
-        "sd": 18.3775
+        "mean": 154.3,
+        "sd": 18.2029
       },
       "escalation_share": {
-        "mean": 0.1803,
-        "sd": 0.0135
+        "mean": 0.1782,
+        "sd": 0.0162
       },
       "triage_accuracy": {
-        "mean": 0.7663,
+        "mean": 0.7682,
         "sd": 0.0199
       }
     },
     "pattern_table_test": {
       "fn_rate": {
-        "mean": 0.2552,
-        "sd": 0.0396
+        "mean": 0.2507,
+        "sd": 0.0413
       },
       "fp_rate": {
-        "mean": 0.0889,
-        "sd": 0.0524
+        "mean": 0.0832,
+        "sd": 0.0528
       },
       "weighted_cost": {
-        "mean": 160.5,
-        "sd": 16.8803
+        "mean": 156,
+        "sd": 17.1917
       },
       "escalation_share": {
-        "mean": 0.157,
-        "sd": 0.0437
+        "mean": 0.1549,
+        "sd": 0.0432
       },
       "triage_accuracy": {
-        "mean": 0.7805,
-        "sd": 0.0409
+        "mean": 0.7825,
+        "sd": 0.04
       }
     }
   },
   "per_seed": {
     "42": {
       "active_v4_test": {
-        "fn_rate": 0.2692,
-        "fp_rate": 0.108,
-        "weighted_cost": 179,
-        "escalation_share": 0.1756,
-        "decline_precision": 0.6585,
-        "triage_accuracy": 0.7616
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "weighted_cost": 135,
+        "escalation_share": 0.1521,
+        "decline_precision": 0.6429,
+        "triage_accuracy": 0.778
       },
       "pattern_table_test": {
-        "fn_rate": 0.2692,
-        "fp_rate": 0.108,
-        "weighted_cost": 179,
-        "escalation_share": 0.1756,
-        "decline_precision": 0.6585,
-        "triage_accuracy": 0.7616
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "weighted_cost": 135,
+        "escalation_share": 0.1521,
+        "decline_precision": 0.6429,
+        "triage_accuracy": 0.778
       },
       "pattern_table_dev": {
-        "fn_rate": 0.2078,
-        "fp_rate": 0.1081,
-        "weighted_cost": 219,
-        "escalation_share": 0.1804
+        "fn_rate": 0.2581,
+        "fp_rate": 0.0602,
+        "weighted_cost": 234,
+        "escalation_share": 0.1287
       },
-      "threshold_t": 0.17,
-      "patterns_in_table": 6
+      "threshold_t": 0.13,
+      "patterns_in_table": 8
     },
     "7": {
       "active_v4_test": {
@@ -104,10 +104,10 @@
         "triage_accuracy": 0.7893
       },
       "pattern_table_dev": {
-        "fn_rate": 0.1908,
+        "fn_rate": 0.1921,
         "fp_rate": 0.1072,
         "weighted_cost": 206,
-        "escalation_share": 0.19
+        "escalation_share": 0.1902
       },
       "threshold_t": 0.11,
       "patterns_in_table": 5
@@ -130,10 +130,10 @@
         "triage_accuracy": 0.7437
       },
       "pattern_table_dev": {
-        "fn_rate": 0.2115,
+        "fn_rate": 0.2129,
         "fp_rate": 0.1078,
         "weighted_cost": 227,
-        "escalation_share": 0.1665
+        "escalation_share": 0.1679
       },
       "threshold_t": 0.13,
       "patterns_in_table": 7
@@ -143,43 +143,43 @@
         "fn_rate": 0.2427,
         "fp_rate": 0.0876,
         "weighted_cost": 159,
-        "escalation_share": 0.1722,
+        "escalation_share": 0.1739,
         "decline_precision": 0.6076,
-        "triage_accuracy": 0.7704
+        "triage_accuracy": 0.7722
       },
       "pattern_table_test": {
         "fn_rate": 0.2427,
         "fp_rate": 0.0876,
         "weighted_cost": 159,
-        "escalation_share": 0.1548,
+        "escalation_share": 0.1565,
         "decline_precision": 0.6076,
-        "triage_accuracy": 0.753
+        "triage_accuracy": 0.7548
       },
       "pattern_table_dev": {
-        "fn_rate": 0.2129,
+        "fn_rate": 0.2143,
         "fp_rate": 0.1217,
         "weighted_cost": 235,
-        "escalation_share": 0.1765
+        "escalation_share": 0.1767
       },
       "threshold_t": 0.17,
       "patterns_in_table": 7
     },
     "9001": {
       "active_v4_test": {
-        "fn_rate": 0.2476,
+        "fn_rate": 0.25,
         "fp_rate": 0.132,
         "weighted_cost": 177,
-        "escalation_share": 0.207,
-        "decline_precision": 0.7051,
-        "triage_accuracy": 0.7523
+        "escalation_share": 0.2074,
+        "decline_precision": 0.7013,
+        "triage_accuracy": 0.7519
       },
       "pattern_table_test": {
-        "fn_rate": 0.3238,
+        "fn_rate": 0.3269,
         "fp_rate": 0.014,
         "weighted_cost": 175,
-        "escalation_share": 0.1146,
-        "decline_precision": 0.7051,
-        "triage_accuracy": 0.8392
+        "escalation_share": 0.1148,
+        "decline_precision": 0.7013,
+        "triage_accuracy": 0.8389
       },
       "pattern_table_dev": {
         "fn_rate": 0.2767,
@@ -208,10 +208,10 @@
         "triage_accuracy": 0.8214
       },
       "pattern_table_dev": {
-        "fn_rate": 0.2485,
+        "fn_rate": 0.25,
         "fp_rate": 0.0466,
         "weighted_cost": 230,
-        "escalation_share": 0.1158
+        "escalation_share": 0.1159
       },
       "threshold_t": 0.15,
       "patterns_in_table": 7
@@ -219,25 +219,25 @@
     "12": {
       "active_v4_test": {
         "fn_rate": 0.2212,
-        "fp_rate": 0.1136,
-        "weighted_cost": 166,
+        "fp_rate": 0.1108,
+        "weighted_cost": 165,
         "escalation_share": 0.1694,
-        "decline_precision": 0.6941,
-        "triage_accuracy": 0.7377
+        "decline_precision": 0.7024,
+        "triage_accuracy": 0.7395
       },
       "pattern_table_test": {
         "fn_rate": 0.2212,
-        "fp_rate": 0.1136,
-        "weighted_cost": 166,
+        "fp_rate": 0.1108,
+        "weighted_cost": 165,
         "escalation_share": 0.1694,
-        "decline_precision": 0.6941,
-        "triage_accuracy": 0.7377
+        "decline_precision": 0.7024,
+        "triage_accuracy": 0.7395
       },
       "pattern_table_dev": {
-        "fn_rate": 0.2273,
+        "fn_rate": 0.229,
         "fp_rate": 0.1027,
         "weighted_cost": 210,
-        "escalation_share": 0.1709
+        "escalation_share": 0.1711
       },
       "threshold_t": 0.13,
       "patterns_in_table": 5
@@ -260,30 +260,30 @@
         "triage_accuracy": 0.7379
       },
       "pattern_table_dev": {
-        "fn_rate": 0.2466,
+        "fn_rate": 0.2483,
         "fp_rate": 0.1349,
         "weighted_cost": 255,
-        "escalation_share": 0.1918
+        "escalation_share": 0.1921
       },
       "threshold_t": 0.05,
       "patterns_in_table": 6
     },
     "14": {
       "active_v4_test": {
-        "fn_rate": 0.2264,
+        "fn_rate": 0.2286,
         "fp_rate": 0.1114,
         "weighted_cost": 162,
-        "escalation_share": 0.1697,
-        "decline_precision": 0.7848,
-        "triage_accuracy": 0.7798
+        "escalation_share": 0.17,
+        "decline_precision": 0.7821,
+        "triage_accuracy": 0.7794
       },
       "pattern_table_test": {
-        "fn_rate": 0.2264,
+        "fn_rate": 0.2286,
         "fp_rate": 0.1114,
         "weighted_cost": 162,
-        "escalation_share": 0.1697,
-        "decline_precision": 0.7848,
-        "triage_accuracy": 0.7798
+        "escalation_share": 0.17,
+        "decline_precision": 0.7821,
+        "triage_accuracy": 0.7794
       },
       "pattern_table_dev": {
         "fn_rate": 0.25,
@@ -312,10 +312,10 @@
         "triage_accuracy": 0.8419
       },
       "pattern_table_dev": {
-        "fn_rate": 0.3264,
+        "fn_rate": 0.3287,
         "fp_rate": 0.0036,
         "weighted_cost": 237,
-        "escalation_share": 0.093
+        "escalation_share": 0.0931
       },
       "threshold_t": 0.17,
       "patterns_in_table": 7

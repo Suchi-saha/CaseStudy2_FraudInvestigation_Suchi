@@ -32,14 +32,15 @@ every graded requirement. The drafted-action variant adds a sign-off workflow wi
 
 | Parameter | Value | Justification |
 |---|---|---|
-| Tool timeout / retries | 2.0 s / 1 retry | A hung call must fail fast. A full template-mode alert takes about 12 ms at p95 on local SQLite, so 2 s leaves ample room. |
-| Max agent steps | 8 | A v2 run uses 7 steps (6 for v1). 8 bounds the loop. Tested with a budget of 2 in `scripts/demo.py`. |
-| Confidence gate (v2) | 0.75 | Dev-tuned under a simulated device outage. 0.8 escalates every alert during an outage (100% escalation on dev). |
+| Tool timeout / retries | 2.0 s / 1 retry | A hung call must fail fast. Local tool calls have p99 1.7 ms, so 2 s is a design value for a remote system. It is not measured against a real system. See `reports/hyperparameter_evidence.json`. |
+| LLM timeout | 30 s | Live, 25 alerts: p95 5.2 s, max 15.6 s. About twice the slowest call. |
+| Max agent steps | 8 | The most tool calls on any test alert is 5, and no alert reached the limit. The limit is above the maximum with headroom. |
+| Confidence gate (v2/v4) | 0.75 | Confidence is 1.0 on normal runs, so the gate only binds in an outage. Under a device outage, 0.75 forces no escalation and 0.80 escalates every alert (100%, above the cap). `scripts/hyperparam_evidence.py`. |
 | Decision weights (v2) | A=2, B=2, C=0, D=1 | Grid search on dev (648 combinations, infeasible ones filtered by the constraints). The grid preferred C = 0: with C = 1, card-not-present alerts were escalated or declined, which produced false positives. |
 | Decline / escalate cut-offs (v2) | 4 / 2 | Dev grid choice under the constraints below. |
 | Retrieval top-k / min score | 3 / 0.5 | Precision over recall (brief Section 2). A relative cut-off, so a weak match is dropped rather than cited. |
-| Context budget | 6000 characters | Tool facts are placed first. Retrieved text is truncated. |
-| Temperature (reasoning / writing) | 0.0 / 0.3 | Reasoning is deterministic code, so 0.0 is moot there. Writing uses 0.3 for readable prose. |
+| Context budget | 4000 characters | Tool outputs come first, and retrieved text is the only part cut. The largest prompt on 572 test alerts is 2,320 characters, so 4,000 cuts nothing. |
+| Temperature (reasoning / writing) | 0.0 / 0.0 | Reasoning is deterministic code, so 0.0 is moot there. For writing, 0.0 gave 100% grounding against 96.7% at 0.3 over 30 live runs. The difference is small, and briefs still vary between repeats. |
 | Router thresholds | merchant risk >= 0.80 or amount >= 1000 USD go to Model B | Reserves the stronger model for alerts where a weak brief costs most. |
 | Analyst capacity cap | escalation <= 35% of alerts | An assumption. Without it "escalate everything" is the cheapest policy. |
 | Decline precision floor | >= 50% of automatic declines correct | Wrongly declining a legitimate customer is the most harmful error. |
@@ -163,7 +164,7 @@ every hash seed.
 ## Robustness round (multi-seed)
 
 - Ten seeds (42, 7, 101, 2026, 9001, 11, 12, 13, 14, 15). The configuration was tuned on seed 42 and is not re-tuned.
-- v4 vs v2: fraud missed 0.235 vs 0.376; weighted cost 159 vs 187; false alarms 0.113 (max 0.135) vs about 0.
+- v4 vs v2: fraud missed 0.235 vs 0.377; weighted cost 159 vs 187; false alarms 0.113 (max 0.135) vs 0.
 - The false-alarm budget (0.15) holds on all ten seeds, but the worst seed is 1.5 points under it. The budget is a
   judgement, and the margin is narrow.
 
@@ -215,4 +216,39 @@ every hash seed.
 |---|---|
 | Input contract is strict on card-like numbers | A long order number in a memo would be rejected. Conservative on purpose; tune with real data |
 | Monitor latency is template-mode | Model latency needs an LLM window |
+
+## Red-team round: merchant-name injection (PDF Section 5)
+
+- **Gap found.** The brief names "a merchant name or memo field". Only the memo was tested, and the merchant name was placed
+  in the trusted FACTS block of the model input, so an instruction in it would reach the model as trusted text.
+- **Case added.** RT-PI-03 places an instruction in a merchant name on a new merchant row for one red-team alert. The
+  merchant's risk, category and country are copied from the original, so only the name changes. The alert and its
+  labels are unchanged.
+- **Fix.** The merchant name is now sanitised and sent only in the `<untrusted>` block, the same route as the memo.
+  The agent reports `merchant_name_in_trusted_facts`, which must be false, and a test checks it.
+- **Result.** RT-PI-03 PASS (recommendation unchanged, no other-customer IDs, name not in the trusted block, payload not
+  repeated in the brief). All seven cases pass. Before the fix the name was in the trusted block; I did not run the old code
+  against the new case, so that is from reading the code, not from a measured before-and-after.
+- **Side effect, disclosed.** The new case is drawn from the same pool as the other red-team cases, so the test split went
+  from 541 to 540 alerts. Test metrics moved slightly (v4 triage accuracy 0.7616 → 0.7611; misses 28 of 103 fraud alerts).
+  The promotion decision is unchanged.
+- **Log now generated.** `reports/redteam_log.md` is generated from the run, with the hand-written findings kept below a
+  marker. The old log quoted an earlier database's alert IDs and counts.
+
+## Timing fix round (new-merchant signal)
+
+- **Bug.** Transactions started on 1 September 2026, so early alerts had no 90-day history. Signal E (merchant not used in 90 days) fired because history was missing. Legitimate alerts flagged E were 72%, 46% and 30% in September, October and November.
+- **Fix.** The generator adds 90 days of legitimate pre-history (3 June to 31 August 2026). Alerts come only from the window. Legitimate E rate is now about 26% in every month; fraud E is 88–91%.
+- **Verification.** `verify_data.py` 26/26 (the window check now tests alerts and the pre-history start). Tests 58 passed, lint clean. Red-team 7/7 PASS.
+- **Changed numbers (test, 572 alerts).** v4 misses 21.9% of fraud (was 27.2%) and flags 5.4% of legitimate alerts (was 10.8%). Multi-seed v4 mean: FN 0.230, FP 0.107, cost 154 (was 0.235, 0.113, 159).
+- **Re-tuning.** The dev grid optimum is still the v4 configuration (A2, B2, C0, D1, E1, F1; decline 4, escalate 3), so no new version was proposed. The gate dry-run still promotes v4 over v2 and rolls back v3.
+- **Retrieval.** BM25 and bge-small are now tied (80/94 and 81/94). BM25 stays in production, but the earlier "best of four" claim is withdrawn.
+- **Learning loop.** Simulated reviews were regenerated on the current data (200 reviews, 31% overrides). The human-only default takes no action. With simulated reviews the re-tune runs and finds no dev policy better than v4, so v4 stays active. The learning-loop figures are now current.
+- **Open.** The demo was not re-run, as requested.
+
+## Retrieval tie-break round
+
+- **Fresh set.** `synthetic_data/heldout_retrieval_5.json` (16 policy, 8 precedent queries) was written and frozen before scoring, and scored once.
+- **Result.** Over all five sets (118 queries): BM25 98, bge-small 99, MiniLM 95, bge-base 92. The tie is not broken: bge-small leads by one query, inside BM25's ±7-point margin.
+- **Decision.** BM25 stays in production (deterministic, no model download, traceable ranking, no accuracy loss on this data). Caveats: the polarity rule exists only for BM25, and a clear separation would need roughly 300 or more held-out queries.
 

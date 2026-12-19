@@ -1,0 +1,244 @@
+{
+  "version": "v4",
+  "confidence_threshold_normal_sweep": [
+    {
+      "threshold": 0.5,
+      "dev_normal": {
+        "fn_rate": 0.2581,
+        "fp_rate": 0.0602,
+        "escalation_share": 0.1287
+      },
+      "test_normal": {
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "escalation_share": 0.1521
+      }
+    },
+    {
+      "threshold": 0.6,
+      "dev_normal": {
+        "fn_rate": 0.2581,
+        "fp_rate": 0.0602,
+        "escalation_share": 0.1287
+      },
+      "test_normal": {
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "escalation_share": 0.1521
+      }
+    },
+    {
+      "threshold": 0.65,
+      "dev_normal": {
+        "fn_rate": 0.2581,
+        "fp_rate": 0.0602,
+        "escalation_share": 0.1287
+      },
+      "test_normal": {
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "escalation_share": 0.1521
+      }
+    },
+    {
+      "threshold": 0.7,
+      "dev_normal": {
+        "fn_rate": 0.2581,
+        "fp_rate": 0.0602,
+        "escalation_share": 0.1287
+      },
+      "test_normal": {
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "escalation_share": 0.1521
+      }
+    },
+    {
+      "threshold": 0.75,
+      "dev_normal": {
+        "fn_rate": 0.2581,
+        "fp_rate": 0.0602,
+        "escalation_share": 0.1287
+      },
+      "test_normal": {
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "escalation_share": 0.1521
+      }
+    },
+    {
+      "threshold": 0.8,
+      "dev_normal": {
+        "fn_rate": 0.2581,
+        "fp_rate": 0.0602,
+        "escalation_share": 0.1287
+      },
+      "test_normal": {
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "escalation_share": 0.1521
+      }
+    },
+    {
+      "threshold": 0.85,
+      "dev_normal": {
+        "fn_rate": 0.2581,
+        "fp_rate": 0.0602,
+        "escalation_share": 0.1287
+      },
+      "test_normal": {
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "escalation_share": 0.1521
+      }
+    },
+    {
+      "threshold": 0.9,
+      "dev_normal": {
+        "fn_rate": 0.2581,
+        "fp_rate": 0.0602,
+        "escalation_share": 0.1287
+      },
+      "test_normal": {
+        "fn_rate": 0.219,
+        "fp_rate": 0.0539,
+        "escalation_share": 0.1521
+      }
+    }
+  ],
+  "confidence_threshold_outage_sweep": [
+    {
+      "threshold": 0.5,
+      "dev_device_outage": {
+        "fn_rate": 0.3806,
+        "fp_rate": 0.0,
+        "escalation_share": 0.0877,
+        "cost": 295
+      }
+    },
+    {
+      "threshold": 0.6,
+      "dev_device_outage": {
+        "fn_rate": 0.3806,
+        "fp_rate": 0.0,
+        "escalation_share": 0.0877,
+        "cost": 295
+      }
+    },
+    {
+      "threshold": 0.65,
+      "dev_device_outage": {
+        "fn_rate": 0.3806,
+        "fp_rate": 0.0,
+        "escalation_share": 0.0877,
+        "cost": 295
+      }
+    },
+    {
+      "threshold": 0.7,
+      "dev_device_outage": {
+        "fn_rate": 0.3806,
+        "fp_rate": 0.0,
+        "escalation_share": 0.0877,
+        "cost": 295
+      }
+    },
+    {
+      "threshold": 0.75,
+      "dev_device_outage": {
+        "fn_rate": 0.3806,
+        "fp_rate": 0.0,
+        "escalation_share": 0.0877,
+        "cost": 295
+      }
+    },
+    {
+      "threshold": 0.8,
+      "dev_device_outage": {
+        "fn_rate": 0.0,
+        "fp_rate": 1.0,
+        "escalation_share": 1.0,
+        "cost": 565
+      }
+    },
+    {
+      "threshold": 0.85,
+      "dev_device_outage": {
+        "fn_rate": 0.0,
+        "fp_rate": 1.0,
+        "escalation_share": 1.0,
+        "cost": 565
+      }
+    },
+    {
+      "threshold": 0.9,
+      "dev_device_outage": {
+        "fn_rate": 0.0,
+        "fp_rate": 1.0,
+        "escalation_share": 1.0,
+        "cost": 565
+      }
+    }
+  ],
+  "confidence_threshold_dev_choice": 0.75,
+  "confidence_threshold_configured": 0.75,
+  "confidence_normal_path_values": [
+    1.0
+  ],
+  "context_budget": {
+    "configured_chars": 4000,
+    "prompt_chars_p50": 1740,
+    "prompt_chars_p95": 2056,
+    "prompt_chars_max": 2320,
+    "share_over_budget": {
+      "2000": 0.0962,
+      "3000": 0.0,
+      "4000": 0.0,
+      "6000": 0.0,
+      "8000": 0.0
+    },
+    "note": "a prompt over budget has its retrieved policy/precedent text cut; tool outputs and untrusted blocks are kept"
+  },
+  "tool_timeout": {
+    "configured_s": 2.0,
+    "local_latency_ms_p50": 0.9,
+    "local_latency_ms_p99": 1.4,
+    "local_latency_ms_max": 17.6,
+    "calls_measured": 2860,
+    "headroom_vs_p99": 1429.0,
+    "note": "measured on local SQLite. The timeout is set for a remote system, which this project does not have, so it is a design choice, not a measurement of a real system"
+  },
+  "max_steps": {
+    "configured": 8,
+    "tool_calls_per_alert_max": 5,
+    "tool_calls_per_alert_p95": 5,
+    "alerts_hitting_step_limit": 0,
+    "alerts": 572
+  },
+  "live": {
+    "n_alerts": 15,
+    "llm_latency_ms": {
+      "p50": 4020,
+      "p95": 5567,
+      "max": 7846,
+      "mean": 4197
+    },
+    "writer_counts": {
+      "model_A": 11,
+      "model_B": 4
+    },
+    "repair_cycles_mean": 0.067,
+    "temperature": {
+      "0.0": {
+        "grounding_pass_rate": 1.0,
+        "identical_brief_on_repeat": 0.0,
+        "repair_cycles_mean": 0.1
+      },
+      "0.3": {
+        "grounding_pass_rate": 0.967,
+        "identical_brief_on_repeat": 0.0,
+        "repair_cycles_mean": 0.133
+      }
+    }
+  }
+}

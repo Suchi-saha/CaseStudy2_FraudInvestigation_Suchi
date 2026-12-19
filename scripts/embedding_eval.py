@@ -35,6 +35,7 @@ SETS = {
     "heldout_2": ROOT / "synthetic_data" / "heldout_retrieval_2.json",
     "heldout_3": ROOT / "synthetic_data" / "heldout_retrieval_3.json",
     "heldout_4": ROOT / "synthetic_data" / "heldout_retrieval_4.json",
+    "heldout_5": ROOT / "synthetic_data" / "heldout_retrieval_5.json",
     "golden_contaminated": ROOT / "synthetic_data" / "golden_retrieval.json",
 }
 

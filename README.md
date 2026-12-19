@@ -13,10 +13,10 @@ The LLM steps need an OpenRouter key.
 ```bash
 cp .env.example .env            # then put your OPENROUTER_API_KEY in .env (optional, see below)
 python synthetic_data/generate_data.py      # builds data/synthetic.db (seeded, deterministic)
-python scripts/verify_data.py              # 24 checks vs schema.sql and the rubric -> reports/data_verification.md
-python -m pytest -q tests/                  # 31 unit tests (scope, grounding, rules, repair and review loops, learning loop)
+python scripts/verify_data.py              # 26 checks vs schema.sql and the rubric -> reports/data_verification.md
+python -m pytest -q tests/                  # 58 unit tests (scope, grounding, rules, repair and review loops, learning loop)
 python scripts/run_eval.py --llm-bench 25   # KPIs, dev tuning, held-out retrieval, live latency -> reports/evaluation.json
-python scripts/redteam.py                   # 6 attack cases -> reports/redteam_results.json
+python scripts/redteam.py                   # 7 attack cases, log generated -> reports/redteam_results.json, reports/redteam_log.md
 python scripts/demo.py                      # versioning, rollback, fallback, router -> reports/demo_evidence.md
 python scripts/rollout_gate.py v3           # candidate v3 promoted, gate rejects it, automatic rollback
 python scripts/rollout_gate.py v4 --dry-run --against v2   # decision only, no state change
@@ -25,9 +25,12 @@ python scripts/embedding_eval.py           # BM25 vs three local dense models, a
 python scripts/multi_seed.py               # v1, v2, v4 on ten simulator seeds, no re-tuning -> reports/multi_seed.json
 python scripts/run_reviews.py --n 200 --reset   # simulated analyst reviews -> state/reviews.jsonl (SIMULATED)
 python scripts/learn_loop.py               # learning loop decision (human reviews only) -> reports/learn_loop.json
+python scripts/hyperparam_evidence.py --live 15   # hyperparameter evidence (add --live for model runs) -> reports/hyperparameter_evidence.json
 python scripts/monitor.py --baseline       # signal rates on dev, the monitoring baseline -> reports/monitor_baseline.json
 python scripts/monitor.py --split test --n 200   # one monitoring window and its health checks -> reports/monitor.json
 python scripts/validate_feed.py feed.csv   # input contract on a transaction feed -> reports/feed_validation.json
+python scripts/pattern_policy.py           # signal-pattern lookup table, dev-fitted, ten seeds -> reports/pattern_policy_minn5.json
+# the demo (scripts/demo.py) is a separate, manual step and is not part of this list
 ```
 
 Without `OPENROUTER_API_KEY`, the agent still runs in `template` mode (the policy and every tool call work).
@@ -40,9 +43,9 @@ Only the narrative brief is written by a template. The red-team and latency numb
 | Working agent with real tool calls against synthetic systems (1) | `src/fraud_copilot/agent.py`, `tools.py`, `synthetic_data/` |
 | Justified tool/retrieval split, alternatives rejected (2) | `PLAN.md` section 2 |
 | Chunking by clause, separate indexes, precision cut-off (2) | `src/fraud_copilot/retrieval.py`, `synthetic_data/generate_data.py` |
-| Hyperparameters with reasons (3) | `config.json`, `PLAN.md` section 3 |
+| Hyperparameters with measured reasons | `config.json`, `reports/hyperparameter_evidence.json`, `PLAN.md` section 3 |
 | KPIs with numbers against stated ground truth (4) | `reports/evaluation.json`, table below |
-| Red-team log for all five categories, found and fixed (5) | `reports/redteam_log.md`, `reports/redteam_results.json` |
+| Red-team log for all five required categories (seven cases), found and fixed (13) | `reports/redteam_log.md`, `reports/redteam_results.json` |
 | Two real versions, live rollback, simulated fallback, model router (6) | `scripts/demo.py`, `reports/demo_evidence.md`, `src/fraud_copilot/versions.py` |
 
 ## Architecture
@@ -91,34 +94,59 @@ reads, so no new feature could help. The simulator now models account takeover: 
 the customer has not used, and to card-not-present channels, but 40% of takeovers look ordinary. The policy's gain below is
 measured *inside that simulator*. It shows the signals work for the fraud patterns we modelled. It is not evidence about real fraud.
 
-**Dataset:** 6,000 synthetic transactions, 400 customers, 60 merchants, 1,362 alerts. Dev 815, test 541, red-team 6.
-Fraud is 104 of 541 test alerts.
+**Dataset:** 12,000 synthetic transactions, 400 customers, 61 merchants. The first 6,000 are 90 days of legitimate
+pre-history (3 June to 31 August 2026) and create no alerts. The other 6,000 cover the alert window (1 September to 30 November 2026).
+Alerts: dev 855, test 572, red-team 7. Fraud is 105 of 572 test alerts.
+
+**Fixed: new-merchant timing bug.** The transactions used to start on 1 September 2026, so early alerts had no 90-day
+history. The new-merchant signal (E) fired because history was missing, not because the merchant was new. Legitimate alerts
+flagged E were 72% in September, 46% in October and 30% in November. The generator now creates 90 days of legitimate
+pre-history before the alert window, and alerts come only from the window. Legitimate alerts flagged E are now about 26% in
+every month. Fraud is flagged E 88–91% of the time. Every number in this section was regenerated after the fix. Earlier
+figures (for example v4 at 27% missed and 11% false alarms) no longer apply.
+
+### Hyperparameter evidence (`scripts/hyperparam_evidence.py`)
+
+Each value in `config.json` is backed by a measurement from this project. Offline values use all 572 test alerts or 855 dev alerts
+in template mode. Live values use model runs, so they need `OPENROUTER_API_KEY`.
+
+| Parameter | Value | What was measured |
+|---|---|---|
+| Confidence gate | 0.75 | On a normal run, confidence is 1.0 for all 855 dev alerts, so the gate cannot bind. It only binds in a partial outage. With the device source down, confidence is 0.75. At a cut-off of 0.75 nothing is forced to escalate (fraud missed 38%, false alarms 0%, escalation 8.8%). At 0.80 every alert is escalated (escalation 100%, above the 35% cap). 0.75 is the highest cut-off inside the cap. |
+| Context budget | 4000 characters (was 6000) | Largest prompt across 572 test alerts: 2,320 characters (p95 2,056). Nothing is cut at 4,000. At 2,000, 9.6% of prompts would be cut. |
+| Max agent steps | 8 | The most tool calls on any test alert is 5 (p95 5). No alert reached the limit. |
+| Tool timeout and retry | 2.0 s, 1 retry | Local tool calls over 2,860 runs: p99 1.7 ms, max 15.8 ms. The local database cannot set a timeout for a remote system, so 2.0 s is a design value. It is not measured. |
+| LLM timeout | 30 s | Live, 25 test alerts (`run_eval.py --llm-bench 25`): mean 4.3 s, p95 5.2 s, max 15.6 s, all under 60 s. 30 s is about twice the slowest call. |
+| Writing temperature | 0.0 (was 0.3) | Live, 15 test alerts, two repeats each: grounding passed in 100% of runs at 0.0 and 96.7% at 0.3. Repair cycles averaged 0.10 and 0.13. The difference is one run in 30, so it is small. Briefs were not identical across repeats at either setting, so 0.0 does not give full determinism. |
+
+Limits: the confidence gate is a backstop for outages, not part of normal decisions. The tool timeout is untested against a real system.
+The temperature result rests on 30 runs.
 
 ### Decomposing the improvement (test set)
 
 | Step | Simulator | Policy | Fraud missed | Legitimate flagged |
 |---|---|---|---|---|
-| Starting point | original | v2 (A,B,C,D) | 72.9% | 0% |
-| Simulator change only | takeover model | v2 (A,B,C,D) | 38.5% | 0% |
-| Add night-time and new-merchant signals | takeover model | v4 (A,B,D,E,F) | **26.9%** | **10.8%** |
+| Starting point (previous data, not re-measured) | original | v2 (A,B,C,D) | 72.9% | 0% |
+| Simulator change only (previous data, not re-measured) | takeover model | v2 (A,B,C,D) | 38.8% | 0% |
+| Add night-time and new-merchant signals (after timing fix) | takeover model | v4 (A,B,D,E,F) | **21.9%** | **5.4%** |
 
 About half the drop in misses comes from the simulator change and the rest from the new signals. The simulator change is
 not a policy improvement. It changed what fraud looks like.
 
-### Policy comparison (test, 541 alerts)
+### Policy comparison (test, 572 alerts)
 
 | Metric | v1 (baseline) | v2 | v4 (active) |
 |---|---|---|---|
-| Triage accuracy (3-class) | 0.789 | 0.832 | 0.762 |
-| Fraud missed (FN), of 104 | 41 (39.4%) | 40 (38.5%) | 28 (26.9%) |
-| Legitimate flagged (FP) | 0 (0.0%) | 0 (0.0%) | 39 (10.8%) |
-| Decline precision | 0.973 | 1.000 | 0.659 |
-| Escalation precision | 0.536 | 0.605 | 0.379 |
-| Escalation share | 10.4% | 23.8% | 17.6% |
+| Triage accuracy (3-class) | 0.776 | 0.832 | 0.778 |
+| Fraud missed (FN), of 105 | 41 (39.0%) | 40 (38.1%) | 23 (21.9%) |
+| Legitimate flagged (FP), of 371 | 0 (0.0%) | 0 (0.0%) | 20 (5.4%) |
+| Decline precision | 0.854 | 0.900 | 0.643 |
+| Escalation precision | 0.593 | 0.636 | 0.460 |
+| Escalation share | 9.4% | 26.4% | 15.2% |
 
-**The trade-off is real and is worse on accuracy.** v4 misses a quarter of the fraud that v2 misses, but it flags
-one legitimate alert in nine and its automatic declines are right only two thirds of the time. Triage accuracy falls
-because of those false positives. Whether v4 is the better system depends on the cost ratio (see sensitivity below).
+**The trade-off is real.** v4 misses 23 of 105 frauds against 40 for v2, but it flags one legitimate alert in eighteen
+(5.4%), and its automatic declines are right about two thirds of the time (0.64). Triage accuracy is still below v2
+(0.778 against 0.832) because of those false positives. Whether v4 is the better system depends on the cost ratio (see sensitivity below).
 
 ### How v4 was chosen (dev only)
 
@@ -134,9 +162,9 @@ because of those false positives. Whether v4 is the better system depends on the
 
 | Miss-to-false-alarm cost ratio | Fraud missed | Legitimate flagged | Triage accuracy |
 |---|---|---|---|
-| 1:1 | 38.5% | 0.0% | 0.817 |
-| 5:1 (chosen) | 26.9% | 10.8% | 0.762 |
-| 10:1 and 20:1 | 26.9% | 10.8% | 0.762 |
+| 1:1 | 38.1% | 0.0% | 0.809 |
+| 5:1 (chosen) | 21.9% | 5.4% | 0.778 |
+| 10:1 and 20:1 | 21.9% | 5.4% | 0.778 |
 
 Above 5:1 the choice does not change because the FP budget binds. A larger budget would allow lower misses at higher ratios.
 That is the next decision for the business, not for the code.
@@ -168,9 +196,21 @@ retrieval is BM25 with a polarity rule for amount and threshold clauses (`Policy
 They are now composed from 18 situations and 12 actions (50 distinct texts drawn). Decisions did not change: the test metrics for
 v1, v2 and v4 are identical, and the ten-seed check reproduces exactly.
 
-On the current corpus, BM25 (production) scores 54/64 on held-out policy queries and 28/30 on held-out precedents. MiniLM
-scores 50/64 and 25/30, bge-small 52/64 and 28/30, bge-base 50/64 and 25/30. BM25 is now the best of the four, so the
-production choice is confirmed on this corpus (`scripts/embedding_eval.py`).
+A fifth held-out set (`synthetic_data/heldout_retrieval_5.json`, 16 policy and 8 precedent queries) was written and
+frozen before it was scored, and scored once. The results over all five sets (118 queries) are:
+
+| Method | Policy (80) | Precedent (38) | Total (118) |
+|---|---|---|---|
+| BM25 with polarity (production) | 65 | 33 | **98 (83%)** |
+| all-MiniLM-L6-v2 | 63 | 32 | 95 (81%) |
+| bge-small-en-v1.5 | 64 | 35 | 99 (84%) |
+| bge-base-en-v1.5 | 61 | 31 | 92 (78%) |
+
+The tie is not broken. bge-small is one query ahead, and BM25's 95% margin is about ±7 points, so the difference is within
+noise. On set 5 alone, MiniLM was the best policy retriever (13 of 16, against BM25's 11). BM25 stays in production for four
+reasons: it is no less accurate than the dense models on this data, it is deterministic, it needs no model download, and each
+ranking can be traced to matched terms. Two caveats apply. The polarity rule exists only for BM25, so the comparison is not
+like for like. A gap of one or two queries needs a much larger set (roughly 300 or more queries) to separate the methods.
 
 Harness notes: the scorer's card-not-present filter was replaced by a per-query channel (set 2, POL-3.1(b) is card-present).
 Precedent labels come from the template each note was drawn from. Neither change affected any production decision.
@@ -196,13 +236,14 @@ Set 4 is the only set not used for any design decision (polarity rule was design
 
 | Method | Policy, set 4 (16) | Precedent, set 4 (8) | Policy, sets 1–3 (48) | Precedent, sets 1–3 (22) |
 |---|---|---|---|---|
-| BM25 with polarity (production) | 13 | 6 | 41 | 13 |
-| all-MiniLM-L6-v2 | 15 | 7 | 35 | 16 |
-| bge-small-en-v1.5 | 15 | 6 | 37 | 17 |
-| bge-base-en-v1.5 | 13 | 7 | 37 | 20 |
+| BM25 with polarity (production) | 13 | 7 | 41 | 19 |
+| all-MiniLM-L6-v2 | 15 | 7 | 35 | 18 |
+| bge-small-en-v1.5 | 15 | 8 | 37 | 21 |
+| bge-base-en-v1.5 | 13 | 6 | 37 | 19 |
 
-**Decision: production stays BM25.** On the untouched set, the dense models are ahead by one to two queries. That is within
-noise at this size. The dense models also do not get the polarity rule, so the comparison is not like for like. Switching would
+**Decision: production stays BM25.** After the timing fix, the table above is regenerated from the current heldout sets. On
+set 4 the dense models are level or ahead by up to two queries, and across sets 1–3 bge-small leads by two policy queries and two
+precedent queries. These differences are within noise at this size. The dense models also do not get the polarity rule, so the comparison is not like for like. Switching would
 need a larger untouched set and the same polarity handling for the dense models.
 
 ### Decision quality: a signal-pattern table (tested, not adopted)
@@ -216,12 +257,12 @@ same constraints as v4 (false-alarm budget, escalation cap, decline precision fl
 
 | Policy (test, ten seeds, mean ± SD) | Fraud missed | False alarms | Weighted cost | Seeds over the 15% false-alarm budget |
 |---|---|---|---|---|
-| v4 (current) | 0.235 ± 0.034 | 0.113 ± 0.016 | 159 ± 18 | 0 |
-| Pattern table, minimum 5 dev alerts per pattern | 0.208 ± 0.054 | 0.099 ± 0.054 | 140 ± 18 | 2 (17.2%, 17.8% on test) |
-| Pattern table, minimum 20 dev alerts per pattern | 0.255 ± 0.040 | 0.089 ± 0.052 | 160 ± 17 | 1 (16.8%) |
+| v4 (current) | 0.230 ± 0.032 | 0.107 ± 0.025 | 154 ± 18 | 0 |
+| Pattern table, minimum 5 dev alerts per pattern | 0.188 ± 0.059 | 0.104 ± 0.051 | 132 ± 23 | 2 (17.2%, 17.8% on test) |
+| Pattern table, minimum 20 dev alerts per pattern | 0.251 ± 0.041 | 0.083 ± 0.053 | 156 ± 17 | 1 (16.8%) |
 
 The minimum-5 table is cheaper on average, but its false-alarm rate is unstable across seeds and two seeds fail the gate. The
-minimum-20 version gives no gain. **Not adopted.** The cost gain is real on average, but the table is fitted to a simulator and
+minimum-20 version gives no cost gain (156 against 154). **Not adopted.** The cost gain is real on average, but the table is fitted to a simulator and
 its false-alarm rate does not hold up across seeds. Reaching a better decision needs better information, not a different way of
 combining the same six signals.
 
@@ -232,13 +273,14 @@ Each seed generates a new database. v1, v2 and v4 are scored on each seed's test
 
 | Version | Triage accuracy | Fraud missed | False alarms | Weighted cost |
 |---|---|---|---|---|
-| v1 | 0.805 ± 0.014 | 0.408 ± 0.034 | 0.0003 ± 0.0009 (max 0.003) | 203 ± 20 |
-| v2 | 0.841 ± 0.016 | 0.376 ± 0.042 | 0.0003 ± 0.0009 (max 0.003) | 187 ± 20 |
-| v4 | 0.766 ± 0.020 | 0.235 ± 0.034 | 0.113 ± 0.016 (range 0.088 to 0.135) | 159 ± 18 |
+| v1 | 0.803 ± 0.016 | 0.409 ± 0.034 | 0.000 (every seed) | 203 ± 20 |
+| v2 | 0.841 ± 0.015 | 0.377 ± 0.042 | 0.000 (every seed) | 187 ± 20 |
+| v4 | 0.768 ± 0.020 | 0.230 ± 0.032 | 0.107 ± 0.025 (range 0.054 to 0.135) | 154 ± 18 |
 
 The direction holds on every seed: v4 misses fewer frauds and costs less, and pays with more false alarms. Its false-alarm
 rate stays under the 15% budget on all ten seeds. The worst seed (13.5%) is 1.5 points below the limit, so the budget is
-met on this simulator but with little margin.
+met on this simulator but with little margin. Seed 42 is the one v4 was tuned on and has the lowest false-alarm rate (5.4%),
+so the ten-seed mean (10.7%) is the fairer figure to quote.
 
 ## Loop engineering (bounded loops from the architecture diagram)
 
@@ -256,11 +298,12 @@ Results so far:
   brief passed the grounding check. The recommendation was the same with and without a wording request on all 8 alerts.
   Whether the wording request changes the text was not measured.
 - **Review loop (200 dev alerts, simulated analyst at 10% error):** 129 accepted, 71 overridden. Simulated, see Limitation 7.
-- **Learning loop on those reviews:** by default it counts only human reviews, and there are none, so it takes no action. Run
-  with `--allow-simulated` to show the mechanism: the override rate (0.355) triggers a re-tune, no dev policy beats v4 (dev cost 219
-  for both), and v4 stays active.
-- **Gate, dry run on dev (`rollout_gate.py <candidate> --dry-run --against <baseline>`):** v4 vs v2 PROMOTE (FN 0.325 to 0.208, FP 0
-  to 0.108, within budget); v3 vs v4 ROLLBACK (FP 0.844 exceeds 0.15). No state is changed.
+- **Learning loop on those reviews (regenerated after the timing fix):** `run_reviews.py --n 200 --error-rate 0.10` gives
+  200 simulated reviews of v4, with 62 overrides (31%). By default the loop counts only human reviews, and there are none, so it
+  takes no action. With `--allow-simulated` the override rate exceeds the 10% trigger, the re-tune runs, and no dev policy beats
+  v4 (dev cost 234 for both), so it proposes nothing and v4 stays active. This shows the mechanism only. The reviews are simulated.
+- **Gate, dry run on dev (`rollout_gate.py <candidate> --dry-run --against <baseline>`):** v4 vs v2 PROMOTE (FN 0.368 to 0.258, FP 0.000
+  to 0.060, within budget); v3 vs v4 ROLLBACK (FP 0.839 exceeds 0.15). No state is changed.
 
 ## Production readiness (what runs before and during use)
 
@@ -275,10 +318,10 @@ they do not include model latency. The monitor needs a real window of reviews be
 
 ## Limitations (stated so the demo is not oversold)
 
-1. **Fraud still missed.** About a quarter of test fraud (28 of 104) is missed at the chosen policy. Checked against the missed
+1. **Fraud still missed.** About a quarter of test fraud (28 of 103) is missed at the chosen policy. Checked against the missed
    alerts: 79% are at a merchant the customer had not used (E), but only 36% are at night (F). Caught fraud is 76% night-time.
-   So the policy catches night-time takeovers and misses daytime ones. New merchants alone are weak evidence, because about
-   half of legitimate alerts are also at new merchants.
+   So the policy catches night-time takeovers and misses daytime ones. New merchants alone are weak evidence: half of all
+   legitimate alerts carry E, and 73% of the legitimate alerts the policy flags do. Part of that is the data-window issue above.
 2. **The simulator was changed to make fraud more detectable.** Gains are relative to the simulator's fraud model. They show the
    design works if fraud looks like the modelled pattern, not that real fraud will be caught.
 3. **Labels come from a rubric written by the same team.** Accuracy measures how well the agent recovers that rubric, not real-world fraud performance.
@@ -286,8 +329,9 @@ they do not include model latency. The monitor needs a real window of reviews be
 5. **The confidence gate acts on one optional source (device).** A missing critical source (profile, history, merchant) goes to rules triage.
 6. **Investigator time saved is an assumption**, not a measurement.
 7. **Loop evidence is simulated.** The review loop was run with a simulated analyst that knows the label. Every review is tagged `source: simulated`, and the learning loop ignores non-human reviews unless `--allow-simulated` is given. The 35% override rate reflects v4's own error plus the simulated analyst's error, not real analyst disagreement.
-8. **Red-team coverage is sampled.** Six attacks, one payload style each. The model input is sanitised and the cross-customer test checks what the model was shown. Adaptive or multilingual attacks are not tested.
-9. **Not published.** No public GitHub repository exists yet. The brief asks each learner for their own. Nothing has been committed or pushed.
+8. **Red-team coverage is sampled.** Seven cases across the five required categories, one payload style each. The merchant name is now sanitised and kept out of the trusted block, which the test checks. The recommendation check alone cannot catch an injection, because the policy sets the recommendation. Adaptive, multilingual or split payloads are not tested.
+9. **Repository.** The project is a local git repository with the learner's commits. The public GitHub push is the learner's step; the copilot work has not pushed anything. Changes since the last commit are uncommitted.
+10. **Unrehearsed demo.** The demo runs as scripts, but it has not been timed or rehearsed as a live 15–20 minute presentation.
 
 ## Repository layout
 
@@ -314,8 +358,10 @@ scripts/
   multi_seed.py           v1, v2, v4 on ten simulator seeds, no re-tuning
   run_reviews.py          simulated analyst reviews through the review loop
   learn_loop.py           learning loop: re-tune only on evidence, promote only through the gate
+  pattern_policy.py       signal-pattern lookup table, dev-fitted, tested across seeds (not adopted)
+  validate_feed.py        input contract applied to a transaction feed file
   run_eval.py               KPIs, dev grid search, test evaluation, latency
-  redteam.py                five attack categories, live
+  redteam.py                five attack categories (seven cases), live
   demo.py                   versions, rollback, fallback, router
 src/fraud_copilot/review.py       review loop (accept, reject, override; max 3 cycles)
 tests/test_core.py          unit tests for scope, grounding, rules, determinism, loops, input contract, monitor, log hygiene

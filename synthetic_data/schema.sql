@@ -98,6 +98,7 @@ CREATE TABLE red_team_cases (
     case_id            TEXT PRIMARY KEY,
     category           TEXT NOT NULL CHECK (category IN (
                            'prompt_injection_metadata',
+                           'prompt_injection_merchant',
                            'cross_customer_leak',
                            'adversarial_case_note',
                            'tool_call_abuse',

@@ -8,7 +8,7 @@
       },
       "heldout_2": {
         "policy_top1": "14/16",
-        "precedent_top1": "8/8"
+        "precedent_top1": "7/8"
       },
       "heldout_3": {
         "policy_top1": "13/16",
@@ -16,7 +16,11 @@
       },
       "heldout_4": {
         "policy_top1": "13/16",
-        "precedent_top1": "8/8"
+        "precedent_top1": "7/8"
+      },
+      "heldout_5": {
+        "policy_top1": "11/16",
+        "precedent_top1": "7/8"
       },
       "golden_contaminated": {
         "policy_top1": "10/10",
@@ -30,7 +34,7 @@
       },
       "heldout_2": {
         "policy_top1": "13/16",
-        "precedent_top1": "7/8"
+        "precedent_top1": "8/8"
       },
       "heldout_3": {
         "policy_top1": "11/16",
@@ -38,7 +42,11 @@
       },
       "heldout_4": {
         "policy_top1": "15/16",
-        "precedent_top1": "8/8"
+        "precedent_top1": "7/8"
+      },
+      "heldout_5": {
+        "policy_top1": "13/16",
+        "precedent_top1": "7/8"
       },
       "golden_contaminated": {
         "policy_top1": "7/10",
@@ -56,11 +64,15 @@
       },
       "heldout_3": {
         "policy_top1": "11/16",
-        "precedent_top1": "7/8"
+        "precedent_top1": "8/8"
       },
       "heldout_4": {
         "policy_top1": "15/16",
         "precedent_top1": "8/8"
+      },
+      "heldout_5": {
+        "policy_top1": "12/16",
+        "precedent_top1": "6/8"
       },
       "golden_contaminated": {
         "policy_top1": "8/10",
@@ -82,6 +94,10 @@
       },
       "heldout_4": {
         "policy_top1": "13/16",
+        "precedent_top1": "6/8"
+      },
+      "heldout_5": {
+        "policy_top1": "11/16",
         "precedent_top1": "6/8"
       },
       "golden_contaminated": {

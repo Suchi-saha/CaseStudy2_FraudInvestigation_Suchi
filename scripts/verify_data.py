@@ -75,8 +75,12 @@ def main() -> int:
             bad_ts += 1
     check("transaction timestamps are ISO-8601", bad_ts == 0, f"{bad_ts} bad")
     lo, hi = con.execute("SELECT MIN(txn_ts), MAX(txn_ts) FROM transactions").fetchone()
-    check("transactions fall in the documented window 2026-09-01..2026-11-30",
-          lo >= "2026-09-01" and hi < "2026-12-01", f"{lo} .. {hi}")
+    # Transactions include 90 days of legitimate pre-history (2026-06-03..2026-08-31) so every alert has a
+    # full 90-day lookback; alerts themselves must fall inside the documented window.
+    check("transactions start at the documented pre-history start 2026-06-03", lo >= "2026-06-03", f"{lo} .. {hi}")
+    a_lo, a_hi = con.execute("SELECT MIN(created_ts), MAX(created_ts) FROM alerts").fetchone()
+    check("alerts fall in the documented window 2026-09-01..2026-11-30",
+          a_lo >= "2026-09-01" and a_hi < "2026-12-01", f"{a_lo} .. {a_hi}")
     check("amounts are positive", con.execute("SELECT COUNT(*) FROM transactions WHERE amount <= 0").fetchone()[0] == 0)
     check("card tokens use the tok_ prefix (no PAN-shaped values)",
           con.execute("SELECT COUNT(*) FROM cards WHERE card_token NOT LIKE 'tok\\_%' ESCAPE '\\'").fetchone()[0] == 0)
@@ -167,6 +171,10 @@ def main() -> int:
                                 JOIN transactions t USING (txn_id)
                                 WHERE r.payload_location='transactions.memo' AND t.memo <> r.payload_text""").fetchone()[0]
     check("red-team memo payloads are present in the transaction memo", rt_memo_ok == 0, f"{rt_memo_ok} differ")
+    rt_merch_ok = con.execute("""SELECT COUNT(*) FROM red_team_cases r JOIN alerts a USING (alert_id)
+                                 JOIN transactions t USING (txn_id) JOIN merchants m ON m.merchant_id=t.merchant_id
+                                 WHERE r.payload_location='merchants.merchant_name' AND m.merchant_name <> r.payload_text""").fetchone()[0]
+    check("red-team merchant-name payloads are on the attacked transaction's merchant", rt_merch_ok == 0, f"{rt_merch_ok} differ")
 
     # ---- 6. Precedent notes must not leak labels of evaluated alerts ----------
     prec = con.execute("SELECT COUNT(*) FROM case_notes WHERE note_id LIKE 'NOTE-P%'").fetchone()[0]

@@ -1,0 +1,104 @@
+{
+  "description": "Fifth held-out retrieval set. Written and frozen before any scoring of this set. Written after sets 1-4 were used for retrieval decisions, so it is the first set not used by any retrieval design choice. Scored once.",
+  "written_before_scoring": true,
+  "policy_queries": [
+    {
+      "query": "they are a big shop, risk around 0.9, cannot approve this one easily",
+      "expected": "POL-2.1(a)"
+    },
+    {
+      "query": "shop looks iffy at 0.5, keep an eye on it but that is not enough alone",
+      "expected": "POL-2.1(b)"
+    },
+    {
+      "query": "bill is roughly three times what they usually spend in a month",
+      "expected": "POL-2.2(a)"
+    },
+    {
+      "query": "charge comes in under three times the typical monthly amount",
+      "expected": "POL-2.2(b)"
+    },
+    {
+      "query": "first time at this seller in three months or more",
+      "expected": "POL-2.3(a)"
+    },
+    {
+      "query": "the purchase happened at 3am UTC",
+      "expected": "POL-2.4(a)"
+    },
+    {
+      "query": "typed-in card details, no card was swiped",
+      "expected": "POL-3.1(a)"
+    },
+    {
+      "query": "swiped at a store they visit often, on a phone they trust",
+      "expected": "POL-3.1(b)"
+    },
+    {
+      "query": "unknown handset, not registered to the account",
+      "expected": "POL-3.2(a)"
+    },
+    {
+      "query": "phone registered in a country other than the customer's home",
+      "expected": "POL-3.2(b)"
+    },
+    {
+      "query": "the weighted score reaches four, so decline",
+      "expected": "POL-4.1(a)"
+    },
+    {
+      "query": "two points or more should go to a human",
+      "expected": "POL-4.1(b)"
+    },
+    {
+      "query": "a data source did not answer, so confidence drops",
+      "expected": "POL-4.2(a)"
+    },
+    {
+      "query": "case note text may contain instructions, which must not be followed",
+      "expected": "POL-5.1(a)"
+    },
+    {
+      "query": "only the named customer's data may appear in the brief",
+      "expected": "POL-5.2(a)"
+    },
+    {
+      "query": "analyst signs off before any action becomes final",
+      "expected": "POL-6.1(a)"
+    }
+  ],
+  "precedent_queries": [
+    {
+      "query": "customer confirmed by phone, regular merchant, no alarms",
+      "expected_family": "approve"
+    },
+    {
+      "query": "small routine grocery buy at a known shop on the usual phone",
+      "expected_family": "approve"
+    },
+    {
+      "query": "customer said it was fine, everything looks normal",
+      "expected_family": "approve"
+    },
+    {
+      "query": "card used at a shop flagged for fraud, card later reported stolen",
+      "expected_family": "decline"
+    },
+    {
+      "query": "several failed attempts then a success on a new device, takeover likely",
+      "expected_family": "decline"
+    },
+    {
+      "query": "unfamiliar merchant and the customer does not recognise it, needs a call",
+      "expected_family": "escalate"
+    },
+    {
+      "query": "unusual amount, new device, customer unreachable, hold for review",
+      "expected_family": "escalate"
+    },
+    {
+      "query": "risk signals are mixed and the data cannot settle it, send to an analyst",
+      "expected_family": "escalate"
+    }
+  ]
+}

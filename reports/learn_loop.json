@@ -1,10 +1,12 @@
 {
   "active_version": "v4",
-  "final_reviews": 0,
-  "overrides": 0,
-  "override_rate": 0.0,
+  "final_reviews": 200,
+  "overrides": 62,
+  "override_rate": 0.31,
   "trigger": 0.1,
-  "sources_counted": "human only",
-  "action": "no_action_insufficient_reviews",
+  "sources_counted": "human+simulated",
+  "action": "retune_no_better_policy",
+  "active_dev_cost": 234,
+  "best_dev_cost": 234,
   "active_after": "v4"
 }

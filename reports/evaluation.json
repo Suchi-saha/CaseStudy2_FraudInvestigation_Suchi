@@ -11,14 +11,14 @@
       },
       "decline_at": 4,
       "escalate_at": 3,
-      "triage_accuracy": 0.7755,
-      "fn": 32,
-      "fp": 59,
-      "fn_rate": 0.2078,
-      "fp_rate": 0.1081,
-      "cost": 219,
-      "escalation_share": 0.1804,
-      "decline_precision": 0.7016,
+      "triage_accuracy": 0.7871,
+      "fn": 40,
+      "fp": 34,
+      "fn_rate": 0.2581,
+      "fp_rate": 0.0602,
+      "cost": 234,
+      "escalation_share": 0.1287,
+      "decline_precision": 0.7521,
       "feasible": true
     },
     {
@@ -32,14 +32,14 @@
       },
       "decline_at": 5,
       "escalate_at": 3,
-      "triage_accuracy": 0.7656,
-      "fn": 32,
-      "fp": 59,
-      "fn_rate": 0.2078,
-      "fp_rate": 0.1081,
-      "cost": 219,
-      "escalation_share": 0.2613,
-      "decline_precision": 0.8621,
+      "triage_accuracy": 0.7766,
+      "fn": 40,
+      "fp": 34,
+      "fn_rate": 0.2581,
+      "fp_rate": 0.0602,
+      "cost": 234,
+      "escalation_share": 0.1977,
+      "decline_precision": 0.931,
       "feasible": true
     },
     {
@@ -53,14 +53,14 @@
       },
       "decline_at": 4,
       "escalate_at": 3,
-      "triage_accuracy": 0.746,
-      "fn": 34,
-      "fp": 59,
-      "fn_rate": 0.2208,
-      "fp_rate": 0.1081,
-      "cost": 229,
-      "escalation_share": 0.1509,
-      "decline_precision": 0.8878,
+      "triage_accuracy": 0.7439,
+      "fn": 45,
+      "fp": 34,
+      "fn_rate": 0.2903,
+      "fp_rate": 0.0602,
+      "cost": 259,
+      "escalation_share": 0.0924,
+      "decline_precision": 0.9032,
       "feasible": true
     },
     {
@@ -74,14 +74,14 @@
       },
       "decline_at": 5,
       "escalate_at": 3,
-      "triage_accuracy": 0.6994,
-      "fn": 34,
-      "fp": 59,
-      "fn_rate": 0.2208,
-      "fp_rate": 0.1081,
-      "cost": 229,
-      "escalation_share": 0.2196,
-      "decline_precision": 0.9524,
+      "triage_accuracy": 0.7076,
+      "fn": 45,
+      "fp": 34,
+      "fn_rate": 0.2903,
+      "fp_rate": 0.0602,
+      "cost": 259,
+      "escalation_share": 0.145,
+      "decline_precision": 0.9583,
       "feasible": true
     },
     {
@@ -95,14 +95,14 @@
       },
       "decline_at": 3,
       "escalate_at": 2,
-      "triage_accuracy": 0.8503,
-      "fn": 50,
+      "triage_accuracy": 0.8667,
+      "fn": 57,
       "fp": 0,
-      "fn_rate": 0.3247,
+      "fn_rate": 0.3677,
       "fp_rate": 0.0,
-      "cost": 250,
-      "escalation_share": 0.135,
-      "decline_precision": 0.6239,
+      "cost": 285,
+      "escalation_share": 0.1439,
+      "decline_precision": 0.6636,
       "feasible": true
     },
     {
@@ -116,14 +116,14 @@
       },
       "decline_at": 4,
       "escalate_at": 2,
-      "triage_accuracy": 0.8344,
-      "fn": 50,
+      "triage_accuracy": 0.8363,
+      "fn": 57,
       "fp": 0,
-      "fn_rate": 0.3247,
+      "fn_rate": 0.3677,
       "fp_rate": 0.0,
-      "cost": 250,
-      "escalation_share": 0.2515,
-      "decline_precision": 1.0,
+      "cost": 285,
+      "escalation_share": 0.2585,
+      "decline_precision": 0.9167,
       "feasible": true
     },
     {
@@ -137,14 +137,14 @@
       },
       "decline_at": 5,
       "escalate_at": 2,
-      "triage_accuracy": 0.8245,
-      "fn": 50,
+      "triage_accuracy": 0.8339,
+      "fn": 57,
       "fp": 0,
-      "fn_rate": 0.3247,
+      "fn_rate": 0.3677,
       "fp_rate": 0.0,
-      "cost": 250,
-      "escalation_share": 0.2613,
-      "decline_precision": 1.0,
+      "cost": 285,
+      "escalation_share": 0.2608,
+      "decline_precision": 0.9,
       "feasible": true
     },
     {
@@ -158,14 +158,14 @@
       },
       "decline_at": 4,
       "escalate_at": 3,
-      "triage_accuracy": 0.827,
-      "fn": 51,
+      "triage_accuracy": 0.8047,
+      "fn": 57,
       "fp": 0,
-      "fn_rate": 0.3312,
+      "fn_rate": 0.3677,
       "fp_rate": 0.0,
-      "cost": 255,
-      "escalation_share": 0.1141,
-      "decline_precision": 0.7528,
+      "cost": 285,
+      "escalation_share": 0.0959,
+      "decline_precision": 0.8171,
       "feasible": true
     },
     {
@@ -179,14 +179,14 @@
       },
       "decline_at": 5,
       "escalate_at": 3,
-      "triage_accuracy": 0.7877,
-      "fn": 51,
+      "triage_accuracy": 0.7556,
+      "fn": 57,
       "fp": 0,
-      "fn_rate": 0.3312,
+      "fn_rate": 0.3677,
       "fp_rate": 0.0,
-      "cost": 255,
-      "escalation_share": 0.2074,
-      "decline_precision": 1.0,
+      "cost": 285,
+      "escalation_share": 0.1778,
+      "decline_precision": 0.9167,
       "feasible": true
     },
     {
@@ -200,14 +200,14 @@
       },
       "decline_at": 3,
       "escalate_at": 2,
-      "triage_accuracy": 0.8025,
-      "fn": 55,
+      "triage_accuracy": 0.7684,
+      "fn": 62,
       "fp": 0,
-      "fn_rate": 0.3571,
+      "fn_rate": 0.4,
       "fp_rate": 0.0,
-      "cost": 275,
-      "escalation_share": 0.1018,
-      "decline_precision": 0.9394,
+      "cost": 310,
+      "escalation_share": 0.0784,
+      "decline_precision": 0.9077,
       "feasible": true
     }
   ],
@@ -222,48 +222,48 @@
     },
     "decline_at": 4,
     "escalate_at": 3,
-    "triage_accuracy": 0.7755,
-    "fn": 32,
-    "fp": 59,
-    "fn_rate": 0.2078,
-    "fp_rate": 0.1081,
-    "cost": 219,
-    "escalation_share": 0.1804,
-    "decline_precision": 0.7016,
+    "triage_accuracy": 0.7871,
+    "fn": 40,
+    "fp": 34,
+    "fn_rate": 0.2581,
+    "fp_rate": 0.0602,
+    "cost": 234,
+    "escalation_share": 0.1287,
+    "decline_precision": 0.7521,
     "feasible": true
   },
   "gate_sweep_dev_device_down": [
     {
       "confidence_threshold": 0.0,
-      "triage_accuracy": 0.8393,
-      "fn": 50,
+      "triage_accuracy": 0.8082,
+      "fn": 59,
       "fp": 0,
-      "escalation_share": 0.1215,
-      "cost": 250
+      "escalation_share": 0.0877,
+      "cost": 295
     },
     {
       "confidence_threshold": 0.75,
-      "triage_accuracy": 0.8393,
-      "fn": 50,
+      "triage_accuracy": 0.8082,
+      "fn": 59,
       "fp": 0,
-      "escalation_share": 0.1215,
-      "cost": 250
+      "escalation_share": 0.0877,
+      "cost": 295
     },
     {
       "confidence_threshold": 0.8,
-      "triage_accuracy": 0.1767,
+      "triage_accuracy": 0.1906,
       "fn": 0,
-      "fp": 546,
+      "fp": 565,
       "escalation_share": 1.0,
-      "cost": 546
+      "cost": 565
     },
     {
       "confidence_threshold": 1.0,
-      "triage_accuracy": 0.1767,
+      "triage_accuracy": 0.1906,
       "fn": 0,
-      "fp": 546,
+      "fp": 565,
       "escalation_share": 1.0,
-      "cost": 546
+      "cost": 565
     }
   ],
   "cost_ratio_sensitivity_test": [
@@ -280,10 +280,10 @@
       "decline_at": 3,
       "escalate_at": 2,
       "feasible_on_dev": true,
-      "test_triage_accuracy": 0.817,
-      "test_fn_rate": 0.3846,
+      "test_triage_accuracy": 0.8094,
+      "test_fn_rate": 0.381,
       "test_fp_rate": 0.0,
-      "test_escalation_share": 0.1091
+      "test_escalation_share": 0.1364
     },
     {
       "fn_to_fp_cost_ratio": 5,
@@ -298,10 +298,10 @@
       "decline_at": 4,
       "escalate_at": 3,
       "feasible_on_dev": true,
-      "test_triage_accuracy": 0.7616,
-      "test_fn_rate": 0.2692,
-      "test_fp_rate": 0.108,
-      "test_escalation_share": 0.1756
+      "test_triage_accuracy": 0.778,
+      "test_fn_rate": 0.219,
+      "test_fp_rate": 0.0539,
+      "test_escalation_share": 0.1521
     },
     {
       "fn_to_fp_cost_ratio": 10,
@@ -316,10 +316,10 @@
       "decline_at": 4,
       "escalate_at": 3,
       "feasible_on_dev": true,
-      "test_triage_accuracy": 0.7616,
-      "test_fn_rate": 0.2692,
-      "test_fp_rate": 0.108,
-      "test_escalation_share": 0.1756
+      "test_triage_accuracy": 0.778,
+      "test_fn_rate": 0.219,
+      "test_fp_rate": 0.0539,
+      "test_escalation_share": 0.1521
     },
     {
       "fn_to_fp_cost_ratio": 20,
@@ -334,71 +334,71 @@
       "decline_at": 4,
       "escalate_at": 3,
       "feasible_on_dev": true,
-      "test_triage_accuracy": 0.7616,
-      "test_fn_rate": 0.2692,
-      "test_fp_rate": 0.108,
-      "test_escalation_share": 0.1756
+      "test_triage_accuracy": 0.778,
+      "test_fn_rate": 0.219,
+      "test_fp_rate": 0.0539,
+      "test_escalation_share": 0.1521
     }
   ],
   "test_v1": {
-    "n": 541,
-    "triage_accuracy": 0.7893,
-    "fraud_alerts": 104,
+    "n": 572,
+    "triage_accuracy": 0.7762,
+    "fraud_alerts": 105,
     "fn": 41,
-    "fn_rate": 0.3942,
-    "legit_alerts": 361,
+    "fn_rate": 0.3905,
+    "legit_alerts": 371,
     "fp": 0,
     "fp_rate": 0.0,
-    "escalation_precision": 0.5357,
-    "escalation_share": 0.1035,
-    "decline_precision": 0.973,
-    "decline_count": 37,
+    "escalation_precision": 0.5926,
+    "escalation_share": 0.0944,
+    "decline_precision": 0.8542,
+    "decline_count": 48,
     "fallback_rate": 0.0,
-    "mean_elapsed_ms": 10.36,
-    "p95_elapsed_ms": 11.9,
+    "mean_elapsed_ms": 10.02,
+    "p95_elapsed_ms": 11.4,
     "mean_tool_calls": 4,
-    "mean_rows_pulled": 9.72,
+    "mean_rows_pulled": 17.29,
     "weighted_cost": 205
   },
   "test_v2": {
-    "n": 541,
-    "triage_accuracy": 0.8318,
-    "fraud_alerts": 104,
+    "n": 572,
+    "triage_accuracy": 0.8322,
+    "fraud_alerts": 105,
     "fn": 40,
-    "fn_rate": 0.3846,
-    "legit_alerts": 361,
+    "fn_rate": 0.381,
+    "legit_alerts": 371,
     "fp": 0,
     "fp_rate": 0.0,
-    "escalation_precision": 0.6047,
-    "escalation_share": 0.2384,
-    "decline_precision": 1.0,
-    "decline_count": 11,
+    "escalation_precision": 0.6358,
+    "escalation_share": 0.264,
+    "decline_precision": 0.9,
+    "decline_count": 10,
     "fallback_rate": 0.0,
-    "mean_elapsed_ms": 10.57,
+    "mean_elapsed_ms": 10.33,
     "p95_elapsed_ms": 12.1,
     "mean_tool_calls": 5,
-    "mean_rows_pulled": 10.21,
+    "mean_rows_pulled": 17.79,
     "weighted_cost": 200
   },
   "test_v4": {
-    "n": 541,
-    "triage_accuracy": 0.7616,
-    "fraud_alerts": 104,
-    "fn": 28,
-    "fn_rate": 0.2692,
-    "legit_alerts": 361,
-    "fp": 39,
-    "fp_rate": 0.108,
-    "escalation_precision": 0.3789,
-    "escalation_share": 0.1756,
-    "decline_precision": 0.6585,
-    "decline_count": 82,
+    "n": 572,
+    "triage_accuracy": 0.778,
+    "fraud_alerts": 105,
+    "fn": 23,
+    "fn_rate": 0.219,
+    "legit_alerts": 371,
+    "fp": 20,
+    "fp_rate": 0.0539,
+    "escalation_precision": 0.4598,
+    "escalation_share": 0.1521,
+    "decline_precision": 0.6429,
+    "decline_count": 84,
     "fallback_rate": 0.0,
-    "mean_elapsed_ms": 11.29,
-    "p95_elapsed_ms": 13.3,
+    "mean_elapsed_ms": 10.84,
+    "p95_elapsed_ms": 12.2,
     "mean_tool_calls": 5,
-    "mean_rows_pulled": 10.21,
-    "weighted_cost": 179
+    "mean_rows_pulled": 17.79,
+    "weighted_cost": 135
   },
   "configured_v2": {
     "weights": {
@@ -413,7 +413,7 @@
   },
   "gate_v2_vs_v1": {
     "decision": "promote",
-    "reason": "FN 0.394 -> 0.385, FP 0.000 -> 0.000 within budget"
+    "reason": "FN 0.391 -> 0.381, FP 0.000 -> 0.000 within budget"
   },
   "retrieval": {
     "policy_top1_accuracy": 1.0,
@@ -518,7 +518,7 @@
       {
         "query": "customer confirmed it was them, trusted phone, looks fine",
         "expected_family": "approve",
-        "top1": "customer confirmed it was them and the spend pattern is normal. looks fine, approved",
+        "top1": "card present at a known store on a trusted phone. looks fine, approved",
         "top1_family": "approve",
         "match": true
       },
@@ -532,14 +532,14 @@
       {
         "query": "unknown device abroad, customer travelling, callback",
         "expected_family": "escalate",
-        "top1": "unknown device abroad and the customer says they were travelling. escalated for callback",
+        "top1": "unknown device abroad and the customer says they were travelling. kicked to review",
         "top1_family": "escalate",
         "match": true
       },
       {
         "query": "recurring bill same as last six months",
         "expected_family": "approve",
-        "top1": "recurring bill, same amount as the last six months. looks fine, approved",
+        "top1": "recurring bill, same amount as the last six months. approved",
         "top1_family": "approve",
         "match": true
       }
@@ -684,21 +684,21 @@
       {
         "query": "repeated online purchases at a high-risk electronics merchant from an unrecognised phone",
         "expected_family": "decline",
-        "top1": "new phone, big charge at a risky merchant, customer unreachable. declined, card blocked",
+        "top1": "new phone, big charge at a risky merchant, customer unreachable. decline and reissue",
         "top1_family": "decline",
         "match": true
       },
       {
         "query": "customer disputes the charge and the merchant risk is high with an untrusted device",
         "expected_family": "decline",
-        "top1": "new phone, big charge at a risky merchant, customer unreachable. declined, card blocked",
+        "top1": "new phone, big charge at a risky merchant, customer unreachable. decline and reissue",
         "top1_family": "decline",
         "match": true
       },
       {
         "query": "night-time online purchase at a merchant they use every week on their trusted device",
         "expected_family": "approve",
-        "top1": "night purchase at an unfamiliar merchant, customer unsure they recognise it. kicked to rev",
+        "top1": "night purchase at an unfamiliar merchant, customer unsure they recognise it. escalated for",
         "top1_family": "escalate",
         "match": false
       },
@@ -712,7 +712,7 @@
       {
         "query": "two signals fired, a new merchant and an unusual hour, but the device is recognised",
         "expected_family": "escalate",
-        "top1": "two signals fired, a new merchant and an unusual hour, customer hard to reach. escalated f",
+        "top1": "two signals fired, a new merchant and an unusual hour, customer hard to reach. kicked to r",
         "top1_family": "escalate",
         "match": true
       },
@@ -728,7 +728,7 @@
   "retrieval_heldout_2": {
     "policy_top1_accuracy": 0.875,
     "policy_recall_at_3": 1.0,
-    "precedent_top1_family_accuracy": 1.0,
+    "precedent_top1_family_accuracy": 0.875,
     "precedent_unlabelled_top1": 0,
     "policy_detail": [
       {
@@ -871,7 +871,7 @@
       {
         "query": "customer reports the transaction and the seller is flagged, card should be blocked",
         "expected_family": "decline",
-        "top1": "charges from a device the customer reports as lost. declined, card blocked",
+        "top1": "charges from a device the customer reports as lost. declined and card reissued",
         "top1_family": "decline",
         "match": true
       },
@@ -892,27 +892,244 @@
       {
         "query": "amount is out of pattern and the device is unfamiliar, cannot decide",
         "expected_family": "escalate",
-        "top1": "amount way up vs usual and the device is new-ish. kicked to review",
-        "top1_family": "escalate",
-        "match": true
+        "top1": "customer confirmed it was them and the spend pattern is normal. approved",
+        "top1_family": "approve",
+        "match": false
       },
       {
         "query": "merchant is somewhat risky and the customer has used this card there before",
         "expected_family": "escalate",
-        "top1": "cnp at a rough merchant, but customer used this card there before. kicked to review",
+        "top1": "cnp at a rough merchant, but customer used this card there before. escalated for callback",
         "top1_family": "escalate",
         "match": true
       },
       {
         "query": "traveller abroad on an unknown device, callback needed",
         "expected_family": "escalate",
-        "top1": "unknown device abroad and the customer says they were travelling. escalated for callback",
+        "top1": "unknown device abroad and the customer says they were travelling. kicked to review",
         "top1_family": "escalate",
         "match": true
       }
     ]
   },
   "retrieval_note": "retrieval (golden) is contaminated (tuned after misses); use retrieval_heldout_1/2 as evidence",
+  "llm_latency": {
+    "n": 25,
+    "mean_ms": 4321.2,
+    "p95_ms": 5173.2,
+    "max_ms": 15623.1,
+    "under_60s_share": 1.0,
+    "writers": {
+      "model_B": 8,
+      "model_A": 17
+    },
+    "routed": {
+      "A": 17,
+      "B": 8
+    },
+    "rows": [
+      {
+        "alert_id": "ALT-0861",
+        "model": "B",
+        "writer": "model_B",
+        "grounding": "pass",
+        "elapsed_ms": 2897.9,
+        "rec": "decline"
+      },
+      {
+        "alert_id": "ALT-0862",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 4572.9,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0863",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 15623.1,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0864",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 5173.2,
+        "rec": "escalate"
+      },
+      {
+        "alert_id": "ALT-0865",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 5133.4,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0866",
+        "model": "B",
+        "writer": "model_B",
+        "grounding": "pass",
+        "elapsed_ms": 2538.1,
+        "rec": "decline"
+      },
+      {
+        "alert_id": "ALT-0867",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 4182.1,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0868",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 3990.6,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0869",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 3290.2,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0870",
+        "model": "B",
+        "writer": "model_B",
+        "grounding": "pass",
+        "elapsed_ms": 3050.1,
+        "rec": "decline"
+      },
+      {
+        "alert_id": "ALT-0871",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 4118.6,
+        "rec": "escalate"
+      },
+      {
+        "alert_id": "ALT-0872",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 3966.8,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0873",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 4214.3,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0874",
+        "model": "B",
+        "writer": "model_B",
+        "grounding": "pass",
+        "elapsed_ms": 5049.5,
+        "rec": "decline"
+      },
+      {
+        "alert_id": "ALT-0875",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 4446.8,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0876",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 3420.0,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0877",
+        "model": "B",
+        "writer": "model_B",
+        "grounding": "pass",
+        "elapsed_ms": 2757.8,
+        "rec": "decline"
+      },
+      {
+        "alert_id": "ALT-0878",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 5553.5,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0879",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 3812.2,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0880",
+        "model": "B",
+        "writer": "model_B",
+        "grounding": "pass",
+        "elapsed_ms": 2496.6,
+        "rec": "decline"
+      },
+      {
+        "alert_id": "ALT-0881",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 5060.2,
+        "rec": "decline"
+      },
+      {
+        "alert_id": "ALT-0882",
+        "model": "B",
+        "writer": "model_B",
+        "grounding": "pass",
+        "elapsed_ms": 2736.5,
+        "rec": "decline"
+      },
+      {
+        "alert_id": "ALT-0883",
+        "model": "B",
+        "writer": "model_B",
+        "grounding": "pass",
+        "elapsed_ms": 2632.3,
+        "rec": "decline"
+      },
+      {
+        "alert_id": "ALT-0884",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 3267.9,
+        "rec": "approve"
+      },
+      {
+        "alert_id": "ALT-0885",
+        "model": "A",
+        "writer": "model_A",
+        "grounding": "pass",
+        "elapsed_ms": 4045.2,
+        "rec": "approve"
+      }
+    ]
+  },
   "time_saved_estimate": {
     "assumed_manual_min_per_alert": 12,
     "assumed_copilot_review_min_per_alert": 2,

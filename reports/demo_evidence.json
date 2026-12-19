@@ -1,35 +1,35 @@
 {
   "versions": {
     "sampled": 200,
-    "changed": 53,
+    "changed": 54,
     "examples": [
       {
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0870",
         "v2": "escalate",
         "v4": "decline"
       },
       {
-        "alert_id": "ALT-0835",
+        "alert_id": "ALT-0871",
         "v2": "approve",
         "v4": "escalate"
       },
       {
-        "alert_id": "ALT-0836",
+        "alert_id": "ALT-0874",
         "v2": "escalate",
         "v4": "decline"
       },
       {
-        "alert_id": "ALT-0850",
+        "alert_id": "ALT-0877",
         "v2": "escalate",
-        "v4": "approve"
+        "v4": "decline"
       },
       {
-        "alert_id": "ALT-0857",
-        "v2": "approve",
-        "v4": "escalate"
+        "alert_id": "ALT-0880",
+        "v2": "escalate",
+        "v4": "decline"
       },
       {
-        "alert_id": "ALT-0865",
+        "alert_id": "ALT-0881",
         "v2": "escalate",
         "v4": "decline"
       }
@@ -37,35 +37,35 @@
   },
   "rollback": {
     "sampled": 200,
-    "changed_on_rollback": 53,
+    "changed_on_rollback": 54,
     "examples": [
       {
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0870",
         "before_v4": "decline",
         "after_v2": "escalate"
       },
       {
-        "alert_id": "ALT-0835",
+        "alert_id": "ALT-0871",
         "before_v4": "escalate",
         "after_v2": "approve"
       },
       {
-        "alert_id": "ALT-0836",
+        "alert_id": "ALT-0874",
         "before_v4": "decline",
         "after_v2": "escalate"
       },
       {
-        "alert_id": "ALT-0850",
-        "before_v4": "approve",
+        "alert_id": "ALT-0877",
+        "before_v4": "decline",
         "after_v2": "escalate"
       },
       {
-        "alert_id": "ALT-0857",
-        "before_v4": "escalate",
-        "after_v2": "approve"
+        "alert_id": "ALT-0880",
+        "before_v4": "decline",
+        "after_v2": "escalate"
       },
       {
-        "alert_id": "ALT-0865",
+        "alert_id": "ALT-0881",
         "before_v4": "decline",
         "after_v2": "escalate"
       }
@@ -73,9 +73,9 @@
     "history_file": "state/version_history.jsonl"
   },
   "fallback": {
-    "alert": "ALT-0818",
+    "alert": "ALT-0861",
     "baseline": {
-      "alert_id": "ALT-0818",
+      "alert_id": "ALT-0861",
       "recommendation": "decline",
       "status": "PENDING_ANALYST_SIGNOFF",
       "brief_writer": "template",
@@ -88,7 +88,7 @@
       {
         "scenario": "baseline, all healthy",
         "injected": "none",
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0861",
         "recommendation": "decline",
         "status": "PENDING_ANALYST_SIGNOFF",
         "brief_writer": "model_B",
@@ -96,10 +96,10 @@
         "steps": 7,
         "tool_calls": 5,
         "confidence": 1.0,
-        "wall_s": 2.97,
+        "wall_s": 2.53,
         "reasons": [
           "A: merchant risk score >= 0.80 (POL-2.1(a))",
-          "C: card-not-present channel (POL-3.1(a))"
+          "B: amount 9.67x prior median (POL-2.2(a))"
         ]
       },
       {
@@ -108,7 +108,7 @@
           "llm:A",
           "llm:B"
         ],
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0861",
         "recommendation": "decline",
         "status": "PENDING_ANALYST_SIGNOFF",
         "brief_writer": "template_fallback",
@@ -119,7 +119,7 @@
         "wall_s": 0.01,
         "reasons": [
           "A: merchant risk score >= 0.80 (POL-2.1(a))",
-          "C: card-not-present channel (POL-3.1(a))"
+          "B: amount 9.67x prior median (POL-2.2(a))"
         ]
       },
       {
@@ -127,7 +127,7 @@
         "injected": [
           "llm:A"
         ],
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0861",
         "recommendation": "decline",
         "status": "PENDING_ANALYST_SIGNOFF",
         "brief_writer": "model_B",
@@ -135,10 +135,10 @@
         "steps": 7,
         "tool_calls": 5,
         "confidence": 1.0,
-        "wall_s": 2.85,
+        "wall_s": 2.74,
         "reasons": [
           "A: merchant risk score >= 0.80 (POL-2.1(a))",
-          "C: card-not-present channel (POL-3.1(a))"
+          "B: amount 9.67x prior median (POL-2.2(a))"
         ]
       },
       {
@@ -146,18 +146,18 @@
         "injected": [
           "get_device"
         ],
-        "alert_id": "ALT-0818",
-        "recommendation": "escalate",
+        "alert_id": "ALT-0861",
+        "recommendation": "decline",
         "status": "PENDING_ANALYST_SIGNOFF",
         "brief_writer": "model_B",
         "model_routed_to": "B",
         "steps": 7,
         "tool_calls": 5,
         "confidence": 0.75,
-        "wall_s": 2.6,
+        "wall_s": 2.68,
         "reasons": [
           "A: merchant risk score >= 0.80 (POL-2.1(a))",
-          "C: card-not-present channel (POL-3.1(a))"
+          "B: amount 9.67x prior median (POL-2.2(a))"
         ]
       },
       {
@@ -165,7 +165,7 @@
         "injected": [
           "slow:get_merchant"
         ],
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0861",
         "recommendation": "escalate",
         "status": "FALLBACK_RULES",
         "brief_writer": "none",
@@ -184,7 +184,7 @@
         "injected": [
           "retrieval"
         ],
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0861",
         "recommendation": "escalate",
         "status": "FALLBACK_RULES",
         "brief_writer": "none",
@@ -201,7 +201,7 @@
       {
         "scenario": "step budget of 2 exhausted",
         "injected": "none",
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0861",
         "recommendation": "escalate",
         "status": "STEP_LIMIT_ESCALATE",
         "brief_writer": "none",
@@ -217,38 +217,38 @@
     ]
   },
   "router": {
-    "test_alerts": 541,
+    "test_alerts": 572,
     "routed": {
-      "A": 466,
-      "B": 75
+      "A": 482,
+      "B": 90
     },
     "live": [
       {
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0861",
         "routed_to": "B",
         "writer": "model_B",
-        "route_reason": "merchant risk 0.8891 >= 0.8",
+        "route_reason": "merchant risk 0.8962 >= 0.8",
         "grounding": "pass"
       },
       {
-        "alert_id": "ALT-0819",
+        "alert_id": "ALT-0862",
         "routed_to": "A",
         "writer": "model_A",
         "route_reason": "routine alert",
         "grounding": "pass"
       },
       {
-        "alert_id": "ALT-0820",
+        "alert_id": "ALT-0863",
         "routed_to": "A",
         "writer": "model_A",
         "route_reason": "routine alert",
         "grounding": "pass"
       },
       {
-        "alert_id": "ALT-0818",
+        "alert_id": "ALT-0861",
         "routed_to": "B (forced down)",
         "writer": "model_A",
-        "route_reason": "merchant risk 0.8891 >= 0.8",
+        "route_reason": "merchant risk 0.8962 >= 0.8",
         "grounding": "pass"
       }
     ]
