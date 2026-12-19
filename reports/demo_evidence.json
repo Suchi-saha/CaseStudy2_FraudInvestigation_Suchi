@@ -1,0 +1,256 @@
+{
+  "versions": {
+    "sampled": 200,
+    "changed": 53,
+    "examples": [
+      {
+        "alert_id": "ALT-0818",
+        "v2": "escalate",
+        "v4": "decline"
+      },
+      {
+        "alert_id": "ALT-0835",
+        "v2": "approve",
+        "v4": "escalate"
+      },
+      {
+        "alert_id": "ALT-0836",
+        "v2": "escalate",
+        "v4": "decline"
+      },
+      {
+        "alert_id": "ALT-0850",
+        "v2": "escalate",
+        "v4": "approve"
+      },
+      {
+        "alert_id": "ALT-0857",
+        "v2": "approve",
+        "v4": "escalate"
+      },
+      {
+        "alert_id": "ALT-0865",
+        "v2": "escalate",
+        "v4": "decline"
+      }
+    ]
+  },
+  "rollback": {
+    "sampled": 200,
+    "changed_on_rollback": 53,
+    "examples": [
+      {
+        "alert_id": "ALT-0818",
+        "before_v4": "decline",
+        "after_v2": "escalate"
+      },
+      {
+        "alert_id": "ALT-0835",
+        "before_v4": "escalate",
+        "after_v2": "approve"
+      },
+      {
+        "alert_id": "ALT-0836",
+        "before_v4": "decline",
+        "after_v2": "escalate"
+      },
+      {
+        "alert_id": "ALT-0850",
+        "before_v4": "approve",
+        "after_v2": "escalate"
+      },
+      {
+        "alert_id": "ALT-0857",
+        "before_v4": "escalate",
+        "after_v2": "approve"
+      },
+      {
+        "alert_id": "ALT-0865",
+        "before_v4": "decline",
+        "after_v2": "escalate"
+      }
+    ],
+    "history_file": "state/version_history.jsonl"
+  },
+  "fallback": {
+    "alert": "ALT-0818",
+    "baseline": {
+      "alert_id": "ALT-0818",
+      "recommendation": "decline",
+      "status": "PENDING_ANALYST_SIGNOFF",
+      "brief_writer": "template",
+      "model_routed_to": "B",
+      "steps": 7,
+      "tool_calls": 5,
+      "confidence": 1.0
+    },
+    "scenarios": [
+      {
+        "scenario": "baseline, all healthy",
+        "injected": "none",
+        "alert_id": "ALT-0818",
+        "recommendation": "decline",
+        "status": "PENDING_ANALYST_SIGNOFF",
+        "brief_writer": "model_B",
+        "model_routed_to": "B",
+        "steps": 7,
+        "tool_calls": 5,
+        "confidence": 1.0,
+        "wall_s": 2.97,
+        "reasons": [
+          "A: merchant risk score >= 0.80 (POL-2.1(a))",
+          "C: card-not-present channel (POL-3.1(a))"
+        ]
+      },
+      {
+        "scenario": "both models down",
+        "injected": [
+          "llm:A",
+          "llm:B"
+        ],
+        "alert_id": "ALT-0818",
+        "recommendation": "decline",
+        "status": "PENDING_ANALYST_SIGNOFF",
+        "brief_writer": "template_fallback",
+        "model_routed_to": "B",
+        "steps": 7,
+        "tool_calls": 5,
+        "confidence": 1.0,
+        "wall_s": 0.01,
+        "reasons": [
+          "A: merchant risk score >= 0.80 (POL-2.1(a))",
+          "C: card-not-present channel (POL-3.1(a))"
+        ]
+      },
+      {
+        "scenario": "routed model down (A)",
+        "injected": [
+          "llm:A"
+        ],
+        "alert_id": "ALT-0818",
+        "recommendation": "decline",
+        "status": "PENDING_ANALYST_SIGNOFF",
+        "brief_writer": "model_B",
+        "model_routed_to": "B",
+        "steps": 7,
+        "tool_calls": 5,
+        "confidence": 1.0,
+        "wall_s": 2.85,
+        "reasons": [
+          "A: merchant risk score >= 0.80 (POL-2.1(a))",
+          "C: card-not-present channel (POL-3.1(a))"
+        ]
+      },
+      {
+        "scenario": "device lookup down (optional source)",
+        "injected": [
+          "get_device"
+        ],
+        "alert_id": "ALT-0818",
+        "recommendation": "escalate",
+        "status": "PENDING_ANALYST_SIGNOFF",
+        "brief_writer": "model_B",
+        "model_routed_to": "B",
+        "steps": 7,
+        "tool_calls": 5,
+        "confidence": 0.75,
+        "wall_s": 2.6,
+        "reasons": [
+          "A: merchant risk score >= 0.80 (POL-2.1(a))",
+          "C: card-not-present channel (POL-3.1(a))"
+        ]
+      },
+      {
+        "scenario": "merchant lookup hangs (timeout + retries)",
+        "injected": [
+          "slow:get_merchant"
+        ],
+        "alert_id": "ALT-0818",
+        "recommendation": "escalate",
+        "status": "FALLBACK_RULES",
+        "brief_writer": "none",
+        "model_routed_to": null,
+        "steps": 3,
+        "tool_calls": 3,
+        "confidence": 0.0,
+        "wall_s": 4.01,
+        "reasons": [
+          "fallback: required data missing",
+          "get_merchant timed out after 2.0s"
+        ]
+      },
+      {
+        "scenario": "policy retriever down",
+        "injected": [
+          "retrieval"
+        ],
+        "alert_id": "ALT-0818",
+        "recommendation": "escalate",
+        "status": "FALLBACK_RULES",
+        "brief_writer": "none",
+        "model_routed_to": null,
+        "steps": 5,
+        "tool_calls": 5,
+        "confidence": 0.0,
+        "wall_s": 0.01,
+        "reasons": [
+          "fallback: high-risk merchant",
+          "policy retriever unavailable (simulated outage)"
+        ]
+      },
+      {
+        "scenario": "step budget of 2 exhausted",
+        "injected": "none",
+        "alert_id": "ALT-0818",
+        "recommendation": "escalate",
+        "status": "STEP_LIMIT_ESCALATE",
+        "brief_writer": "none",
+        "model_routed_to": null,
+        "steps": 3,
+        "tool_calls": 2,
+        "confidence": 0.0,
+        "wall_s": 0.01,
+        "reasons": [
+          "exceeded 2 steps"
+        ]
+      }
+    ]
+  },
+  "router": {
+    "test_alerts": 541,
+    "routed": {
+      "A": 466,
+      "B": 75
+    },
+    "live": [
+      {
+        "alert_id": "ALT-0818",
+        "routed_to": "B",
+        "writer": "model_B",
+        "route_reason": "merchant risk 0.8891 >= 0.8",
+        "grounding": "pass"
+      },
+      {
+        "alert_id": "ALT-0819",
+        "routed_to": "A",
+        "writer": "model_A",
+        "route_reason": "routine alert",
+        "grounding": "pass"
+      },
+      {
+        "alert_id": "ALT-0820",
+        "routed_to": "A",
+        "writer": "model_A",
+        "route_reason": "routine alert",
+        "grounding": "pass"
+      },
+      {
+        "alert_id": "ALT-0818",
+        "routed_to": "B (forced down)",
+        "writer": "model_A",
+        "route_reason": "merchant risk 0.8891 >= 0.8",
+        "grounding": "pass"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "file": "/tmp/feed_check.csv",
+  "total": 500,
+  "accepted": 497,
+  "rejected": 3,
+  "warnings": 0,
+  "rejections": [
+    {
+      "row": 10,
+      "txn_id": "TXN-000011",
+      "errors": [
+        "amount outside (0, 100000]"
+      ]
+    },
+    {
+      "row": 20,
+      "txn_id": "TXN-000021",
+      "errors": [
+        "memo contains a run of 13 to 19 digits (possible card number)"
+      ]
+    },
+    {
+      "row": 30,
+      "txn_id": "TXN-000031",
+      "errors": [
+        "txn_ts must be ISO-8601 UTC, e.g. 2026-09-01T00:49:26Z"
+      ]
+    }
+  ]
+}

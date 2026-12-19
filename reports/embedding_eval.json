@@ -1,0 +1,93 @@
+{
+  "note": "precedent labels from note templates; golden set is contaminated (reference only)",
+  "results": {
+    "BM25 (production)": {
+      "heldout_1": {
+        "policy_top1": "14/16",
+        "precedent_top1": "4/6"
+      },
+      "heldout_2": {
+        "policy_top1": "14/16",
+        "precedent_top1": "8/8"
+      },
+      "heldout_3": {
+        "policy_top1": "13/16",
+        "precedent_top1": "8/8"
+      },
+      "heldout_4": {
+        "policy_top1": "13/16",
+        "precedent_top1": "8/8"
+      },
+      "golden_contaminated": {
+        "policy_top1": "10/10",
+        "precedent_top1": "6/6"
+      }
+    },
+    "all-MiniLM-L6-v2": {
+      "heldout_1": {
+        "policy_top1": "11/16",
+        "precedent_top1": "4/6"
+      },
+      "heldout_2": {
+        "policy_top1": "13/16",
+        "precedent_top1": "7/8"
+      },
+      "heldout_3": {
+        "policy_top1": "11/16",
+        "precedent_top1": "6/8"
+      },
+      "heldout_4": {
+        "policy_top1": "15/16",
+        "precedent_top1": "8/8"
+      },
+      "golden_contaminated": {
+        "policy_top1": "7/10",
+        "precedent_top1": "5/6"
+      }
+    },
+    "bge-small-en-v1.5": {
+      "heldout_1": {
+        "policy_top1": "12/16",
+        "precedent_top1": "5/6"
+      },
+      "heldout_2": {
+        "policy_top1": "14/16",
+        "precedent_top1": "8/8"
+      },
+      "heldout_3": {
+        "policy_top1": "11/16",
+        "precedent_top1": "7/8"
+      },
+      "heldout_4": {
+        "policy_top1": "15/16",
+        "precedent_top1": "8/8"
+      },
+      "golden_contaminated": {
+        "policy_top1": "8/10",
+        "precedent_top1": "5/6"
+      }
+    },
+    "bge-base-en-v1.5": {
+      "heldout_1": {
+        "policy_top1": "12/16",
+        "precedent_top1": "3/6"
+      },
+      "heldout_2": {
+        "policy_top1": "13/16",
+        "precedent_top1": "8/8"
+      },
+      "heldout_3": {
+        "policy_top1": "12/16",
+        "precedent_top1": "8/8"
+      },
+      "heldout_4": {
+        "policy_top1": "13/16",
+        "precedent_top1": "6/8"
+      },
+      "golden_contaminated": {
+        "policy_top1": "8/10",
+        "precedent_top1": "5/6"
+      }
+    }
+  }
+}

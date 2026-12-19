@@ -1,0 +1,324 @@
+{
+  "seeds": [
+    42,
+    7,
+    101,
+    2026,
+    9001,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "min_n": 5,
+  "rule": "non-approve if p >= t (t chosen on dev under v4 constraints); decline if p >= 0.5; fallback to v4 below MIN_N",
+  "summary": {
+    "active_v4_test": {
+      "fn_rate": {
+        "mean": 0.2345,
+        "sd": 0.0343
+      },
+      "fp_rate": {
+        "mean": 0.1128,
+        "sd": 0.0164
+      },
+      "weighted_cost": {
+        "mean": 158.8,
+        "sd": 18.3775
+      },
+      "escalation_share": {
+        "mean": 0.1803,
+        "sd": 0.0135
+      },
+      "triage_accuracy": {
+        "mean": 0.7663,
+        "sd": 0.0199
+      }
+    },
+    "pattern_table_test": {
+      "fn_rate": {
+        "mean": 0.2078,
+        "sd": 0.0544
+      },
+      "fp_rate": {
+        "mean": 0.0988,
+        "sd": 0.0543
+      },
+      "weighted_cost": {
+        "mean": 140.2,
+        "sd": 17.5233
+      },
+      "escalation_share": {
+        "mean": 0.0957,
+        "sd": 0.0452
+      },
+      "triage_accuracy": {
+        "mean": 0.7505,
+        "sd": 0.0369
+      }
+    }
+  },
+  "per_seed": {
+    "42": {
+      "active_v4_test": {
+        "fn_rate": 0.2692,
+        "fp_rate": 0.108,
+        "weighted_cost": 179,
+        "escalation_share": 0.1756,
+        "decline_precision": 0.6585,
+        "triage_accuracy": 0.7616
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.2885,
+        "fp_rate": 0.0471,
+        "weighted_cost": 167,
+        "escalation_share": 0.0351,
+        "decline_precision": 0.6848,
+        "triage_accuracy": 0.7726
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.1688,
+        "fp_rate": 0.0458,
+        "weighted_cost": 155,
+        "escalation_share": 0.0393
+      },
+      "threshold_t": 0.19,
+      "patterns_in_table": 35
+    },
+    "7": {
+      "active_v4_test": {
+        "fn_rate": 0.202,
+        "fp_rate": 0.101,
+        "weighted_cost": 139,
+        "escalation_share": 0.175,
+        "decline_precision": 0.7568,
+        "triage_accuracy": 0.7893
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.2323,
+        "fp_rate": 0.0415,
+        "weighted_cost": 131,
+        "escalation_share": 0.0643,
+        "decline_precision": 0.8289,
+        "triage_accuracy": 0.8071
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.2303,
+        "fp_rate": 0.065,
+        "weighted_cost": 212,
+        "escalation_share": 0.0724
+      },
+      "threshold_t": 0.27,
+      "patterns_in_table": 32
+    },
+    "101": {
+      "active_v4_test": {
+        "fn_rate": 0.234,
+        "fp_rate": 0.1353,
+        "weighted_cost": 161,
+        "escalation_share": 0.1931,
+        "decline_precision": 0.6667,
+        "triage_accuracy": 0.7437
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.1915,
+        "fp_rate": 0.1724,
+        "weighted_cost": 155,
+        "escalation_share": 0.1462,
+        "decline_precision": 0.6413,
+        "triage_accuracy": 0.6913
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.1474,
+        "fp_rate": 0.1496,
+        "weighted_cost": 201,
+        "escalation_share": 0.1339
+      },
+      "threshold_t": 0.21,
+      "patterns_in_table": 32
+    },
+    "2026": {
+      "active_v4_test": {
+        "fn_rate": 0.2427,
+        "fp_rate": 0.0876,
+        "weighted_cost": 159,
+        "escalation_share": 0.1722,
+        "decline_precision": 0.6076,
+        "triage_accuracy": 0.7704
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.233,
+        "fp_rate": 0.0954,
+        "weighted_cost": 157,
+        "escalation_share": 0.0713,
+        "decline_precision": 0.5648,
+        "triage_accuracy": 0.7391
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.2258,
+        "fp_rate": 0.0487,
+        "weighted_cost": 203,
+        "escalation_share": 0.036
+      },
+      "threshold_t": 0.21,
+      "patterns_in_table": 33
+    },
+    "9001": {
+      "active_v4_test": {
+        "fn_rate": 0.2476,
+        "fp_rate": 0.132,
+        "weighted_cost": 177,
+        "escalation_share": 0.207,
+        "decline_precision": 0.7051,
+        "triage_accuracy": 0.7523
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.2381,
+        "fp_rate": 0.0337,
+        "weighted_cost": 137,
+        "escalation_share": 0.0684,
+        "decline_precision": 0.716,
+        "triage_accuracy": 0.7782
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.2264,
+        "fp_rate": 0.0464,
+        "weighted_cost": 205,
+        "escalation_share": 0.0665
+      },
+      "threshold_t": 0.25,
+      "patterns_in_table": 32
+    },
+    "11": {
+      "active_v4_test": {
+        "fn_rate": 0.1868,
+        "fp_rate": 0.0935,
+        "weighted_cost": 121,
+        "escalation_share": 0.1732,
+        "decline_precision": 0.7051,
+        "triage_accuracy": 0.8018
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.1429,
+        "fp_rate": 0.1299,
+        "weighted_cost": 115,
+        "escalation_share": 0.1286,
+        "decline_precision": 0.6824,
+        "triage_accuracy": 0.7429
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.1212,
+        "fp_rate": 0.1061,
+        "weighted_cost": 157,
+        "escalation_share": 0.1038
+      },
+      "threshold_t": 0.15,
+      "patterns_in_table": 35
+    },
+    "12": {
+      "active_v4_test": {
+        "fn_rate": 0.2212,
+        "fp_rate": 0.1136,
+        "weighted_cost": 166,
+        "escalation_share": 0.1694,
+        "decline_precision": 0.6941,
+        "triage_accuracy": 0.7377
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.1593,
+        "fp_rate": 0.1468,
+        "weighted_cost": 143,
+        "escalation_share": 0.1712,
+        "decline_precision": 0.7303,
+        "triage_accuracy": 0.7177
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.1136,
+        "fp_rate": 0.1404,
+        "weighted_cost": 157,
+        "escalation_share": 0.1733
+      },
+      "threshold_t": 0.13,
+      "patterns_in_table": 32
+    },
+    "13": {
+      "active_v4_test": {
+        "fn_rate": 0.3049,
+        "fp_rate": 0.1321,
+        "weighted_cost": 176,
+        "escalation_share": 0.197,
+        "decline_precision": 0.6981,
+        "triage_accuracy": 0.7602
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.2805,
+        "fp_rate": 0.0725,
+        "weighted_cost": 143,
+        "escalation_share": 0.0688,
+        "decline_precision": 0.6508,
+        "triage_accuracy": 0.7621
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.2397,
+        "fp_rate": 0.0701,
+        "weighted_cost": 214,
+        "escalation_share": 0.0693
+      },
+      "threshold_t": 0.27,
+      "patterns_in_table": 33
+    },
+    "14": {
+      "active_v4_test": {
+        "fn_rate": 0.2264,
+        "fp_rate": 0.1114,
+        "weighted_cost": 162,
+        "escalation_share": 0.1697,
+        "decline_precision": 0.7848,
+        "triage_accuracy": 0.7798
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.1415,
+        "fp_rate": 0.1777,
+        "weighted_cost": 142,
+        "escalation_share": 0.1354,
+        "decline_precision": 0.6765,
+        "triage_accuracy": 0.7094
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.1397,
+        "fp_rate": 0.1408,
+        "weighted_cost": 174,
+        "escalation_share": 0.122
+      },
+      "threshold_t": 0.21,
+      "patterns_in_table": 32
+    },
+    "15": {
+      "active_v4_test": {
+        "fn_rate": 0.21,
+        "fp_rate": 0.1138,
+        "weighted_cost": 148,
+        "escalation_share": 0.171,
+        "decline_precision": 0.6667,
+        "triage_accuracy": 0.7665
+      },
+      "pattern_table_test": {
+        "fn_rate": 0.17,
+        "fp_rate": 0.0714,
+        "weighted_cost": 112,
+        "escalation_share": 0.068,
+        "decline_precision": 0.5825,
+        "triage_accuracy": 0.7849
+      },
+      "pattern_table_dev": {
+        "fn_rate": 0.1736,
+        "fp_rate": 0.048,
+        "weighted_cost": 152,
+        "escalation_share": 0.0563
+      },
+      "threshold_t": 0.17,
+      "patterns_in_table": 33
+    }
+  }
+}

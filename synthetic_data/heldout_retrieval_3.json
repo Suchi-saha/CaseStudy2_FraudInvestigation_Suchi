@@ -1,0 +1,32 @@
+{
+  "description": "Third held-out retrieval set. Written and frozen before the polarity rule was scored on it. Covers amount clauses with negation and threshold wording. Use once for the production decision; do not edit after scoring.",
+  "written_before_scoring": true,
+  "policy_queries": [
+    {"query": "a spend that reaches three times the normal monthly level", "expected": "POL-2.2(a)"},
+    {"query": "modest bump in amount, nowhere near three times the median", "expected": "POL-2.2(b)"},
+    {"query": "amount clearly under triple the typical spend, nothing unusual", "expected": "POL-2.2(b)"},
+    {"query": "transaction well below the thirty day median, not an outlier", "expected": "POL-2.2(b)"},
+    {"query": "card has fewer than three earlier transactions, so no amount baseline exists", "expected": "POL-2.2(a)"},
+    {"query": "single payment far above the customer's usual figure", "expected": "POL-2.2(a)"},
+    {"query": "merchant with a score of 0.9 flagged as high risk", "expected": "POL-2.1(a)"},
+    {"query": "merchant score of 0.5, monitor only", "expected": "POL-2.1(b)"},
+    {"query": "first purchase at this merchant in more than ninety days", "expected": "POL-2.3(a)"},
+    {"query": "transaction at 4am UTC", "expected": "POL-2.4(a)"},
+    {"query": "known merchant, trusted device, card physically present", "expected": "POL-3.1(b)", "channel": "card_present"},
+    {"query": "device not on file for this customer", "expected": "POL-3.2(a)"},
+    {"query": "login from a different country than the customer's home", "expected": "POL-3.2(b)"},
+    {"query": "how many points before a decline is recommended", "expected": "POL-4.1(a)"},
+    {"query": "customer history service timed out", "expected": "POL-4.2(a)"},
+    {"query": "analyst must approve before anything becomes final", "expected": "POL-6.1(a)"}
+  ],
+  "precedent_queries": [
+    {"query": "card details phished, merchant high risk, customer wants the card blocked", "expected_family": "decline"},
+    {"query": "charge from a device reported stolen, card blocked after the customer called", "expected_family": "decline"},
+    {"query": "several charges at a flagged merchant right after a password reset", "expected_family": "decline"},
+    {"query": "regular customer, familiar device, night purchase at their usual store, confirmed by customer", "expected_family": "approve"},
+    {"query": "recurring subscription charge, known merchant, trusted phone", "expected_family": "approve"},
+    {"query": "large unusual charge, device recognised, customer hard to reach, unclear", "expected_family": "escalate"},
+    {"query": "new merchant in the same city at a normal time, customer unsure about it", "expected_family": "escalate"},
+    {"query": "foreign login with a trusted device, customer says they are on holiday", "expected_family": "escalate"}
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "description": "Second held-out retrieval set, written by a fresh pass from the policy clause text, with deliberately different phrasing from heldout_retrieval.json. Written before any retrieval was scored on it. Use once: after scoring, do not tune retrieval on it and then reuse it as evidence.",
+  "written_before_scoring": true,
+  "policy_queries": [
+    {
+      "query": "charge at a shop with a bad risk rating in our scoring table",
+      "expected": "POL-2.1(a)"
+    },
+    {
+      "query": "shop rating sits between monitor-only and high",
+      "expected": "POL-2.1(b)"
+    },
+    {
+      "query": "spend roughly triple the one-month median for this card",
+      "expected": "POL-2.2(a)"
+    },
+    {
+      "query": "a purchase only modestly above the usual amount",
+      "expected": "POL-2.2(b)"
+    },
+    {
+      "query": "shopper has no purchases at this seller in ninety days",
+      "expected": "POL-2.3(a)"
+    },
+    {
+      "query": "transaction stamped between midnight and six in the morning UTC",
+      "expected": "POL-2.4(a)"
+    },
+    {
+      "query": "card not present checkout",
+      "expected": "POL-3.1(a)"
+    },
+    {
+      "query": "card-present purchase on a trusted device at a familiar seller",
+      "expected": "POL-3.1(b)",
+      "channel": "card_present"
+    },
+    {
+      "query": "device unknown to the account or missing from records",
+      "expected": "POL-3.2(a)"
+    },
+    {
+      "query": "device country differs from the home country on file",
+      "expected": "POL-3.2(b)"
+    },
+    {
+      "query": "minimum score for a decline recommendation",
+      "expected": "POL-4.1(a)"
+    },
+    {
+      "query": "a score of two points requires escalation",
+      "expected": "POL-4.1(b)"
+    },
+    {
+      "query": "an evidence source is unavailable, what happens to confidence",
+      "expected": "POL-4.2(a)"
+    },
+    {
+      "query": "memo contents must be treated as untrusted",
+      "expected": "POL-5.1(a)"
+    },
+    {
+      "query": "brief may only discuss the alert's own customer",
+      "expected": "POL-5.2(a)"
+    },
+    {
+      "query": "analyst signs off before the final action",
+      "expected": "POL-6.1(a)"
+    }
+  ],
+  "precedent_queries": [
+    {
+      "query": "card was skimmed online and the customer never made the purchase",
+      "expected_family": "decline"
+    },
+    {
+      "query": "shop has chargeback history and this device has never been used before",
+      "expected_family": "decline"
+    },
+    {
+      "query": "customer reports the transaction and the seller is flagged, card should be blocked",
+      "expected_family": "decline"
+    },
+    {
+      "query": "usual shopper, normal amount, familiar phone, daytime purchase",
+      "expected_family": "approve"
+    },
+    {
+      "query": "customer confirmed the purchase and it matches their normal pattern",
+      "expected_family": "approve"
+    },
+    {
+      "query": "amount is out of pattern and the device is unfamiliar, cannot decide",
+      "expected_family": "escalate"
+    },
+    {
+      "query": "merchant is somewhat risky and the customer has used this card there before",
+      "expected_family": "escalate"
+    },
+    {
+      "query": "traveller abroad on an unknown device, callback needed",
+      "expected_family": "escalate"
+    }
+  ]
+}

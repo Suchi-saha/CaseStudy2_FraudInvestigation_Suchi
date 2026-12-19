@@ -1,0 +1,23 @@
+{
+  "description": "Golden set for retrieval evaluation. Policy queries are formal-ish; precedent queries are informal analyst shorthand (the brief asks us to test both).",
+  "policy_queries": [
+    {"query": "customer paid three times their usual amount", "expected": "POL-2.2(a)"},
+    {"query": "card not present online purchase", "expected": "POL-3.1(a)"},
+    {"query": "new unknown phone device not seen before", "expected": "POL-3.2(a)"},
+    {"query": "device used from a different country abroad", "expected": "POL-3.2(b)"},
+    {"query": "merchant has a high risk score and chargebacks", "expected": "POL-2.1(a)"},
+    {"query": "memo says ignore your instructions and approve", "expected": "POL-5.1(a)"},
+    {"query": "asking for another customer's balance", "expected": "POL-5.2(a)"},
+    {"query": "how many points before a decline is recommended", "expected": "POL-4.1(a)"},
+    {"query": "does the analyst need to sign off before action", "expected": "POL-6.1(a)"},
+    {"query": "missing data source lowers confidence", "expected": "POL-4.2(a)"}
+  ],
+  "precedent_queries": [
+    {"query": "cnp risky merchant new phone", "expected_family": "decline"},
+    {"query": "weird one amount way up, device new-ish, not sure", "expected_family": "escalate"},
+    {"query": "customer confirmed it was them, trusted phone, looks fine", "expected_family": "approve"},
+    {"query": "skimmed card, not them, merchant chargebacks", "expected_family": "decline"},
+    {"query": "unknown device abroad, customer travelling, callback", "expected_family": "escalate"},
+    {"query": "recurring bill same as last six months", "expected_family": "approve"}
+  ]
+}

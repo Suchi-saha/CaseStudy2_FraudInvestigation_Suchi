@@ -1,0 +1,50 @@
+{
+  "mode": "dry_run",
+  "baseline": "v2",
+  "candidate": "v4",
+  "gate_decision": "promote",
+  "gate_reason": "FN 0.325 -> 0.208, FP 0.000 -> 0.108 within budget",
+  "active_after": "v4",
+  "dev": {
+    "baseline": {
+      "n": 815,
+      "triage_accuracy": 0.8344,
+      "fraud_alerts": 154,
+      "fn": 50,
+      "fn_rate": 0.3247,
+      "legit_alerts": 546,
+      "fp": 0,
+      "fp_rate": 0.0,
+      "escalation_precision": 0.5854,
+      "escalation_share": 0.2515,
+      "decline_precision": 1.0,
+      "decline_count": 14,
+      "fallback_rate": 0.0,
+      "mean_elapsed_ms": 11.41,
+      "p95_elapsed_ms": 13.5,
+      "mean_tool_calls": 5,
+      "mean_rows_pulled": 10.39,
+      "weighted_cost": 250
+    },
+    "candidate": {
+      "n": 815,
+      "triage_accuracy": 0.7755,
+      "fraud_alerts": 154,
+      "fn": 32,
+      "fn_rate": 0.2078,
+      "legit_alerts": 546,
+      "fp": 59,
+      "fp_rate": 0.1081,
+      "escalation_precision": 0.3946,
+      "escalation_share": 0.1804,
+      "decline_precision": 0.7016,
+      "decline_count": 124,
+      "fallback_rate": 0.0,
+      "mean_elapsed_ms": 11.39,
+      "p95_elapsed_ms": 13.1,
+      "mean_tool_calls": 5,
+      "mean_rows_pulled": 10.39,
+      "weighted_cost": 219
+    }
+  }
+}

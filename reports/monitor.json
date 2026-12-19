@@ -1,0 +1,44 @@
+{
+  "version": "v4",
+  "split": "test",
+  "metrics": {
+    "window_size": 200,
+    "escalation_share": 0.185,
+    "fallback_rate": 0.0,
+    "signal_rates": {
+      "A": 0.15,
+      "B": 0.19,
+      "C": 0.675,
+      "D": 0.675,
+      "E": 0.55,
+      "F": 0.335
+    },
+    "latency_p95_ms": 17.9,
+    "latency_mean_ms": 13.66,
+    "tool_calls": 1000,
+    "tool_error_rate": 0.0,
+    "refused_calls": 0,
+    "human_reviews": 0,
+    "override_rate": null
+  },
+  "checks": {
+    "escalation_share": "OK",
+    "fallback_rate": "OK",
+    "tool_error_rate": "OK",
+    "refused_calls": "OK",
+    "latency_p95_ms": "OK",
+    "signal_drift": {
+      "deltas": {
+        "A": 0.0199,
+        "B": 0.0342,
+        "C": -0.0563,
+        "D": -0.0465,
+        "E": -0.0733,
+        "F": 0.0086
+      },
+      "status": "OK"
+    },
+    "override_rate": "NO_DATA"
+  },
+  "baseline_present": true
+}

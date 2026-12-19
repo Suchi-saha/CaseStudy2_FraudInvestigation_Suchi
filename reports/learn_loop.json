@@ -1,0 +1,10 @@
+{
+  "active_version": "v4",
+  "final_reviews": 0,
+  "overrides": 0,
+  "override_rate": 0.0,
+  "trigger": 0.1,
+  "sources_counted": "human only",
+  "action": "no_action_insufficient_reviews",
+  "active_after": "v4"
+}

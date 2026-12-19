@@ -1,0 +1,50 @@
+{
+  "mode": "dry_run",
+  "baseline": "v4",
+  "candidate": "v3",
+  "gate_decision": "rollback",
+  "gate_reason": "FP rate 0.844 exceeds the analyst budget of 0.15",
+  "active_after": "v4",
+  "dev": {
+    "baseline": {
+      "n": 815,
+      "triage_accuracy": 0.7755,
+      "fraud_alerts": 154,
+      "fn": 32,
+      "fn_rate": 0.2078,
+      "legit_alerts": 546,
+      "fp": 59,
+      "fp_rate": 0.1081,
+      "escalation_precision": 0.3946,
+      "escalation_share": 0.1804,
+      "decline_precision": 0.7016,
+      "decline_count": 124,
+      "fallback_rate": 0.0,
+      "mean_elapsed_ms": 11.11,
+      "p95_elapsed_ms": 13.4,
+      "mean_tool_calls": 5,
+      "mean_rows_pulled": 10.39,
+      "weighted_cost": 219
+    },
+    "candidate": {
+      "n": 815,
+      "triage_accuracy": 0.2258,
+      "fraud_alerts": 154,
+      "fn": 24,
+      "fn_rate": 0.1558,
+      "legit_alerts": 546,
+      "fp": 461,
+      "fp_rate": 0.8443,
+      "escalation_precision": 0.0,
+      "escalation_share": 0.5975,
+      "decline_precision": 0.4521,
+      "decline_count": 219,
+      "fallback_rate": 0.0,
+      "mean_elapsed_ms": 10.49,
+      "p95_elapsed_ms": 12.1,
+      "mean_tool_calls": 5,
+      "mean_rows_pulled": 10.39,
+      "weighted_cost": 581
+    }
+  }
+}

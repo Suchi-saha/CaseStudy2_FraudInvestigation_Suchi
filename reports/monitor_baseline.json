@@ -1,0 +1,15 @@
+{
+  "split": "dev",
+  "version": "v4",
+  "window_size": 815,
+  "signal_rates": {
+    "A": 0.1301,
+    "B": 0.1558,
+    "C": 0.7313,
+    "D": 0.7215,
+    "E": 0.6233,
+    "F": 0.3264
+  },
+  "escalation_share": 0.1804,
+  "fallback_rate": 0.0
+}

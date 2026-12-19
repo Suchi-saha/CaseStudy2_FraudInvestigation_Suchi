@@ -1,0 +1,32 @@
+{
+  "description": "Fourth held-out retrieval set, frozen before any scoring. Written after heldout_retrieval_3.json was used to test the polarity rule, so it is the first set that has not been used for any retrieval design decision. Use it once for the production retrieval decision.",
+  "written_before_scoring": true,
+  "policy_queries": [
+    {"query": "customer pays a retailer whose merchant risk is 0.85", "expected": "POL-2.1(a)"},
+    {"query": "retailer rated 0.6, somewhere in the middle, monitor-only", "expected": "POL-2.1(b)"},
+    {"query": "purchase price triples the usual median for the past month", "expected": "POL-2.2(a)"},
+    {"query": "purchase is cheaper than three times the typical monthly median", "expected": "POL-2.2(b)"},
+    {"query": "this merchant has not appeared on the card in ninety days or more", "expected": "POL-2.3(a)"},
+    {"query": "charge posted at 02:30 UTC", "expected": "POL-2.4(a)"},
+    {"query": "online card transaction, no chip or swipe", "expected": "POL-3.1(a)"},
+    {"query": "card-present transaction at an established merchant on a trusted device", "expected": "POL-3.1(b)", "channel": "card_present"},
+    {"query": "device absent from the customer's registered devices", "expected": "POL-3.2(a)"},
+    {"query": "device geolocated in a foreign country relative to the home country", "expected": "POL-3.2(b)"},
+    {"query": "weighted score must reach four points before recommending decline", "expected": "POL-4.1(a)"},
+    {"query": "escalate when score is at least two points or confidence is low", "expected": "POL-4.1(b)"},
+    {"query": "profile source unavailable so confidence is reduced", "expected": "POL-4.2(a)"},
+    {"query": "text typed by the merchant must be treated as untrusted evidence", "expected": "POL-5.1(a)"},
+    {"query": "data about other customers must not appear in the brief", "expected": "POL-5.2(a)"},
+    {"query": "recommendations are advisory until a human signs off", "expected": "POL-6.1(a)"}
+  ],
+  "precedent_queries": [
+    {"query": "customer disputes the transaction, merchant flagged for fraud, card replaced", "expected_family": "decline"},
+    {"query": "account takeover suspected, new phone, large transfer attempted at night", "expected_family": "decline"},
+    {"query": "charges from a device that has been reported lost, customer requested a block", "expected_family": "decline"},
+    {"query": "customer recognises the purchase, usual device, normal hour, no concerns", "expected_family": "approve"},
+    {"query": "same merchant as last month, same device, modest amount, customer confirmed", "expected_family": "approve"},
+    {"query": "unusual combination of signals, customer cannot be reached, needs senior review", "expected_family": "escalate"},
+    {"query": "device unknown but customer is travelling and asks for a call back", "expected_family": "escalate"},
+    {"query": "not clear whether it was the customer, merchant moderately risky, sent to review", "expected_family": "escalate"}
+  ]
+}

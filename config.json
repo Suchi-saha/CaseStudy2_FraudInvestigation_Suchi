@@ -1,0 +1,114 @@
+{
+  "data": {
+    "db_path": "data/synthetic.db",
+    "audit_log": "logs/tool_calls.jsonl",
+    "window_days": 30,
+    "max_window_days": 90,
+    "history_days": 90
+  },
+  "tools": {
+    "timeout_s": 2.0,
+    "retries": 1,
+    "failure_injection_env": "COPILOT_FAIL_TOOLS"
+  },
+  "agent": {
+    "max_steps": 8,
+    "retrieval_top_k": 3,
+    "retrieval_min_score": 0.5,
+    "context_budget_chars": 6000
+  },
+  "llm": {
+    "timeout_s": 30,
+    "temperature_reasoning": 0.0,
+    "temperature_writing": 0.3,
+    "model_a": "anthropic/claude-haiku-5.5",
+    "model_b": "anthropic/claude-sonnet-5.5",
+    "base_url": "https://openrouter.ai/api/v1"
+  },
+  "router": {
+    "amount_threshold_usd": 1000,
+    "merchant_risk_threshold": 0.8
+  },
+  "versions": {
+    "v1": {
+      "description": "Baseline: merchant, amount and channel signals only. No device check, no confidence gate.",
+      "weights": {
+        "A": 2,
+        "B": 1,
+        "C": 1,
+        "D": 0
+      },
+      "decline_at": 3,
+      "escalate_at": 2,
+      "confidence_threshold": 0.0
+    },
+    "v2": {
+      "description": "Adds the device signal (D) and drops card-not-present (C) from the score, tuned on dev by grid search. Confidence gate at 0.75: a single optional-source outage does not force escalation, but a 0.8 gate would escalate every alert during a device outage.",
+      "weights": {
+        "A": 2,
+        "B": 2,
+        "C": 0,
+        "D": 1
+      },
+      "decline_at": 4,
+      "escalate_at": 2,
+      "confidence_threshold": 0.75
+    },
+    "v3": {
+      "description": "Candidate that is deliberately more aggressive: decline at 2 and escalate at 1. Used to test the rollout gate. Expected to fail the false-positive check.",
+      "weights": {
+        "A": 2,
+        "B": 2,
+        "C": 0,
+        "D": 1
+      },
+      "decline_at": 2,
+      "escalate_at": 1,
+      "confidence_threshold": 0.75
+    },
+    "v4": {
+      "description": "Adds night-time (F) and new-merchant (E) signals. Weights and cut-offs chosen on dev at the 5:1 miss-to-false-alarm ratio, under the escalation cap, decline-precision floor, and the 15% FP budget.",
+      "weights": {
+        "A": 2,
+        "B": 2,
+        "C": 0,
+        "D": 1,
+        "E": 1,
+        "F": 1
+      },
+      "decline_at": 4,
+      "escalate_at": 3,
+      "confidence_threshold": 0.75
+    }
+  },
+  "active_version": "v2",
+  "cost_weights": {
+    "false_negative": 5,
+    "false_positive": 1
+  },
+  "effort_minutes": {
+    "manual_investigation": 12,
+    "copilot_review": 2
+  },
+  "max_escalation_share": 0.35,
+  "min_decline_precision": 0.5,
+  "gate": {
+    "max_fp_rate": 0.15
+  },
+  "loops": {
+    "max_brief_repair_cycles": 2,
+    "max_review_cycles": 3,
+    "override_rate_trigger": 0.1,
+    "min_reviews_before_retune": 30
+  },
+  "monitoring": {
+    "min_window": 50,
+    "escalation_share_max": 0.35,
+    "fallback_rate_max": 0.05,
+    "tool_error_rate_max": 0.02,
+    "p95_latency_ms_max": 2000,
+    "signal_drift_abs": 0.1,
+    "override_rate_max": 0.1,
+    "refused_calls_max": 0
+  }
+}

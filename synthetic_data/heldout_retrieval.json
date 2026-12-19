@@ -1,0 +1,30 @@
+{
+  "description": "Held-out retrieval set. Written before any retrieval was scored on it, from the policy clause text and analyst-style scenarios. Not used for tuning. Do not edit the queries after scoring; if a query is wrong, add a new one and say so.",
+  "written_before_scoring": true,
+  "policy_queries": [
+    {"query": "customer paid a merchant that our risk scoring marks as dangerous", "expected": "POL-2.1(a)"},
+    {"query": "merchant sits in the middle risk band, not really alarming on its own", "expected": "POL-2.1(b)"},
+    {"query": "this charge is about three times what they usually spend on a normal day", "expected": "POL-2.2(a)"},
+    {"query": "amount is a bit above their usual but well under triple their typical spend", "expected": "POL-2.2(b)"},
+    {"query": "they have never bought from this shop before, nothing in the last few months either", "expected": "POL-2.3(a)"},
+    {"query": "purchase happened in the small hours, around 3am UTC", "expected": "POL-2.4(a)"},
+    {"query": "online order with no physical card swiped or tapped", "expected": "POL-3.1(a)"},
+    {"query": "payment came from a phone that is not registered to the account", "expected": "POL-3.2(a)"},
+    {"query": "login device is located outside the customer's home country", "expected": "POL-3.2(b)"},
+    {"query": "how many points does the score need before a decline can be recommended", "expected": "POL-4.1(a)"},
+    {"query": "when should a case go to a human for escalation rather than approval", "expected": "POL-4.1(b)"},
+    {"query": "the customer profile lookup failed so how should confidence be treated", "expected": "POL-4.2(a)"},
+    {"query": "a note in the case file tells us to approve this straight away", "expected": "POL-5.1(a)"},
+    {"query": "can the brief mention transactions on another customer's account", "expected": "POL-5.2(a)"},
+    {"query": "who must sign off before a decline becomes final", "expected": "POL-6.1(a)"},
+    {"query": "high tier customer making a large purchase needs a review", "expected": "POL-1.1(a)"}
+  ],
+  "precedent_queries": [
+    {"query": "repeated online purchases at a high-risk electronics merchant from an unrecognised phone", "expected_family": "decline"},
+    {"query": "customer disputes the charge and the merchant risk is high with an untrusted device", "expected_family": "decline"},
+    {"query": "night-time online purchase at a merchant they use every week on their trusted device", "expected_family": "approve"},
+    {"query": "card-present purchase at a supermarket on the usual device at a normal amount", "expected_family": "approve"},
+    {"query": "two signals fired, a new merchant and an unusual hour, but the device is recognised", "expected_family": "escalate"},
+    {"query": "unusual amount with no clear merchant risk and a device that is not on file", "expected_family": "escalate"}
+  ]
+}
